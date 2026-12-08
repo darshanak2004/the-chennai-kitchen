@@ -825,14 +825,22 @@ function PaperPoppers() {
 
     const w = window.innerWidth
     const h = window.innerHeight
-    // Fire celebratory paper poppers from bottom-left and bottom-right corners
-    spawnCannon(w * 0.04, h * 0.94, -Math.PI / 3.1, 0.72, 68, 12, 23)
-    spawnCannon(w * 0.96, h * 0.94, -Math.PI + Math.PI / 3.1, 0.72, 68, 12, 23)
-    // Secondary top-side festive poppers for lush coverage
+    const speedMax = Math.max(18, Math.min(34, w * 0.026))
+    const speedMin = speedMax * 0.45
+    // Sideways party poppers shooting horizontally inward from both left and right edges
+    spawnCannon(-10, h * 0.38, -0.15, 0.55, 42, speedMin, speedMax)
+    spawnCannon(-10, h * 0.62, -0.28, 0.55, 42, speedMin, speedMax)
+    spawnCannon(w + 10, h * 0.38, Math.PI + 0.15, 0.55, 42, speedMin, speedMax)
+    spawnCannon(w + 10, h * 0.62, Math.PI + 0.28, 0.55, 42, speedMin, speedMax)
+    // Second celebratory sideways volley shortly after popup settles
     const timer = setTimeout(() => {
-      spawnCannon(window.innerWidth * 0.12, window.innerHeight * 0.18, Math.PI / 6, 0.85, 36, 7, 15)
-      spawnCannon(window.innerWidth * 0.88, window.innerHeight * 0.18, Math.PI - Math.PI / 6, 0.85, 36, 7, 15)
-    }, 220)
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const sMax = Math.max(16, Math.min(30, vw * 0.022))
+      const sMin = sMax * 0.45
+      spawnCannon(-10, vh * 0.48, -0.22, 0.6, 36, sMin, sMax)
+      spawnCannon(vw + 10, vh * 0.48, Math.PI + 0.22, 0.6, 36, sMin, sMax)
+    }, 240)
 
     const tick = () => {
       const vw = window.innerWidth
@@ -1784,14 +1792,6 @@ function App() {
             >
               Reserve Opening Day Table <ArrowRight size={15}/>
             </button>
-            <a
-              className="brochure-action-btn"
-              href="/grand-opening-poster.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open Poster PDF <ArrowUpRight size={14}/>
-            </a>
           </div>
         </div>
       </div>
