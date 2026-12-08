@@ -13,13 +13,13 @@ const initialGallery = [
   { id: 'g7', title: 'Chicken Lollipop', image_url: '/dish-chicken-lollipop-card.jpg', category: 'Crispy Starter' },
 ]
 const BEHIND_THE_FLAMES_ITEMS = [
-  { id: 'btf1', title: 'Mutton Biriyani (Jeeraka Samba)', image_url: '/dish-mutton-biriyani-new.jpg', category: 'Signature Dum Biryani' },
+  { id: 'btf1', title: 'Mutton Biryani', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
   { id: 'btf2', title: 'Grand Dining Hall & Booths', image_url: '/interior-ambience-1.jpg', category: 'Restaurant Ambience' },
-  { id: 'btf3', title: 'Mutton Kozhupu Kuzhambu', image_url: '/dish-mutton-kozhupu-kuzhambu.jpg', category: 'House Special Gravy' },
+  { id: 'btf3', title: 'Pepper Chicken', image_url: '/dish-pepper-chicken-card.jpg', category: 'Signature Starter' },
   { id: 'btf4', title: 'Service Counter & Ambience', image_url: '/interior-ambience-2.jpg', category: 'Hospitality' },
-  { id: 'btf5', title: 'Curry Leaf Chicken', image_url: '/dish-curry-leaf-chicken-new.jpg', category: 'From Our Kitchen' },
+  { id: 'btf5', title: 'BBQ Chicken', image_url: '/dish-bbq-chicken-card.jpg', category: 'Grill & Tandoor' },
   { id: 'btf6', title: 'Spacious Family Seating', image_url: '/interior-ambience-3.jpg', category: 'Ambience & Comfort' },
-  { id: 'btf7', title: 'Chicken Pallipalayam', image_url: '/dish-chicken-pallipalayam-new.jpg', category: 'Kongunadu Special' },
+  { id: 'btf7', title: 'Chicken Lollipop', image_url: '/dish-chicken-lollipop-card.jpg', category: 'Crispy Starter' },
   { id: 'btf8', title: 'Warm Heritage Decor & Mural', image_url: '/interior-ambience-4.jpg', category: 'Interior Craft' },
 ]
 const HASH = !!window.__HASH_ROUTER
@@ -43,8 +43,9 @@ function useRoute() {
   return [route, go]
 }
 const XIcon = ({ size = 20 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+const INSTAGRAM_URL = 'https://www.instagram.com/the.chennai.kitchenn?knvt=Zmd5eHU1MTJxYXVk&utm_source=ig_contact_invite'
 const socials = [
-  { name: 'Instagram', url: 'https://instagram.com/thechennaikitchen', Icon: Instagram },
+  { name: 'Instagram', url: INSTAGRAM_URL, Icon: Instagram },
   { name: 'YouTube', url: 'https://youtube.com/@thechennaikitchen', Icon: Youtube },
   { name: 'Facebook', url: 'https://facebook.com/thechennaikitchen', Icon: Facebook },
   { name: 'X (Twitter)', url: 'https://x.com/thechennaikitchen', Icon: XIcon },
@@ -778,6 +779,100 @@ function HeroSequence({ onStage }) {
   return <canvas className="hero-canvas" ref={canvasRef} aria-label="Biryani being served, from the supplied hero sequence" role="img" />
 }
 
+function PaperPoppers() {
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+
+    let rafId = 0
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const resize = () => {
+      canvas.width = Math.round(window.innerWidth * dpr)
+      canvas.height = Math.round(window.innerHeight * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    const colors = ['#dfb968', '#efce88', '#fce5b2', '#982018', '#d93829', '#f5eee7', '#16875b', '#e67e22']
+    const particles = []
+    const spawnCannon = (originX, originY, baseAngle, spread, count, minSpeed, maxSpeed) => {
+      for (let i = 0; i < count; i++) {
+        const angle = baseAngle + (Math.random() - 0.5) * spread
+        const speed = minSpeed + Math.random() * (maxSpeed - minSpeed)
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          w: 7 + Math.random() * 8,
+          h: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          tilt: Math.random() * Math.PI * 2,
+          vTilt: 0.08 + Math.random() * 0.14,
+          drag: 0.975 + Math.random() * 0.012,
+          gravity: 0.22 + Math.random() * 0.14,
+          alpha: 1,
+          shape: Math.random() > 0.22 ? 'rect' : 'circle',
+        })
+      }
+    }
+
+    const w = window.innerWidth
+    const h = window.innerHeight
+    // Fire celebratory paper poppers from bottom-left and bottom-right corners
+    spawnCannon(w * 0.04, h * 0.94, -Math.PI / 3.1, 0.72, 68, 12, 23)
+    spawnCannon(w * 0.96, h * 0.94, -Math.PI + Math.PI / 3.1, 0.72, 68, 12, 23)
+    // Secondary top-side festive poppers for lush coverage
+    const timer = setTimeout(() => {
+      spawnCannon(window.innerWidth * 0.12, window.innerHeight * 0.18, Math.PI / 6, 0.85, 36, 7, 15)
+      spawnCannon(window.innerWidth * 0.88, window.innerHeight * 0.18, Math.PI - Math.PI / 6, 0.85, 36, 7, 15)
+    }, 220)
+
+    const tick = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      ctx.clearRect(0, 0, vw, vh)
+      let alive = 0
+      for (const p of particles) {
+        p.vx *= p.drag
+        p.vy = p.vy * p.drag + p.gravity
+        p.x += p.vx
+        p.y += p.vy
+        p.rot += p.vRot
+        p.tilt += p.vTilt
+        if (p.y > vh * 0.85) p.alpha -= 0.018
+        if (p.alpha <= 0 || p.y > vh + 40) continue
+        alive++
+        ctx.save()
+        ctx.globalAlpha = Math.max(0, p.alpha)
+        ctx.translate(p.x, p.y)
+        ctx.rotate(p.rot)
+        ctx.scale(1, Math.cos(p.tilt))
+        ctx.fillStyle = p.color
+        if (p.shape === 'rect') ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h)
+        else { ctx.beginPath(); ctx.arc(0, 0, p.w * 0.36, 0, Math.PI * 2); ctx.fill() }
+        ctx.restore()
+      }
+      if (alive > 0) rafId = requestAnimationFrame(tick)
+    }
+    rafId = requestAnimationFrame(tick)
+
+    return () => {
+      clearTimeout(timer)
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('resize', resize)
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className="paper-poppers-canvas" aria-hidden="true" />
+}
+
 function AdminPage({
   go,
   token,
@@ -1133,6 +1228,7 @@ function App() {
   const [heroStage, setHeroStage] = useState(0)
   const [lightbox, setLightbox] = useState(-1)
   const [loading, setLoading] = useState(true)
+  const [posterOpen, setPosterOpen] = useState(false)
   const [menuCardOpen, setMenuCardOpen] = useState(false)
   const reserveBtnRef = useRef(null)
 
@@ -1142,9 +1238,19 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1300)
+    const timer = setTimeout(() => {
+      setLoading(false)
+      if (route !== 'admin') setPosterOpen(true)
+    }, 1300)
     return () => clearTimeout(timer)
   }, [])
+
+  useEffect(() => {
+    if (!posterOpen) return
+    const onKey = e => { if (e.key === 'Escape') setPosterOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [posterOpen])
 
   useEffect(() => {
     const btn = reserveBtnRef.current
@@ -1645,7 +1751,7 @@ function App() {
             <a href="tel:+919894464472">Call 98944 64472</a>
           </div>
           <div className="footer-social-icons">
-            <a href="https://instagram.com/thechennaikitchen" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={20}/></a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={20}/></a>
             <a href="https://youtube.com/@thechennaikitchen" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={20}/></a>
             <a href="https://facebook.com/thechennaikitchen" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={20}/></a>
             <a href="https://x.com/thechennaikitchen" target="_blank" rel="noreferrer" aria-label="X (Twitter)"><XIcon size={20}/></a>
@@ -1665,6 +1771,31 @@ function App() {
     <a className="whatsapp-float" href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp"><span className="wa-pulse"></span><WaIcon/><span>Chat with us</span></a>
 
     {lightbox >= 0 && lightboxList[lightbox] && <div className="lightbox" role="dialog" aria-modal="true" onClick={e => { if (e.target === e.currentTarget) setLightbox(-1) }}><button className="lb-close" onClick={() => setLightbox(-1)} aria-label="Close"><X size={22}/></button><button className="lb-nav lb-prev" onClick={() => stepLightbox(-1)} aria-label="Previous"><ArrowRight size={22}/></button>{lightboxList[lightbox].media_type === 'video' ? <video key={lightbox} src={lightboxList[lightbox].image_url} controls autoPlay loop playsInline/> : <img key={lightbox} src={lightboxList[lightbox].image_url} alt={lightboxList[lightbox].title}/>}<button className="lb-nav lb-next" onClick={() => stepLightbox(1)} aria-label="Next"><ArrowRight size={22}/></button><p><span>{lightboxList[lightbox].category}</span>{lightboxList[lightbox].title}<em>{lightbox + 1} / {lightboxList.length}</em></p></div>}
+    {posterOpen && (
+      <div className="offer-backdrop" onClick={() => setPosterOpen(false)}>
+        <PaperPoppers />
+        <div className="poster-pop" role="dialog" aria-modal="true" aria-label="The Chennai Kitchenn Grand Opening Offer Poster" onClick={e => e.stopPropagation()}>
+          <button className="poster-close" onClick={() => setPosterOpen(false)} aria-label="Close offer poster"><X size={20}/></button>
+          <img src={POSTER} alt="The Chennai Kitchenn — Grand Opening 50% OFF Offer Poster" />
+          <div className="poster-footer-actions">
+            <button
+              className="gold-button"
+              onClick={() => { setPosterOpen(false); jumpTo('reserve') }}
+            >
+              Reserve Opening Day Table <ArrowRight size={15}/>
+            </button>
+            <a
+              className="brochure-action-btn"
+              href="/grand-opening-poster.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open Poster PDF <ArrowUpRight size={14}/>
+            </a>
+          </div>
+        </div>
+      </div>
+    )}
     {menuCardOpen && (
       <div className="offer-backdrop" onClick={() => setMenuCardOpen(false)}>
         <div className="menu-card-pop brochure-pop" role="dialog" aria-modal="true" aria-label="The Chennai Kitchenn Brochure" onClick={e => e.stopPropagation()}>

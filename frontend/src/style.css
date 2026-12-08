@@ -515,9 +515,12 @@
 .offer-msg strong{font-size:1.35em;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .offer-msg i{font-size:.72em;padding:4px 12px}.offer-msg span{opacity:.92;font-weight:500}
 .offer-msg:hover strong{text-decoration:underline;text-underline-offset:4px}
-.poster-pop{position:relative;animation:poster-in .65s cubic-bezier(.2,.8,.2,1) both}
+.poster-pop{position:relative;z-index:81;display:flex;flex-direction:column;align-items:center;gap:12px;animation:poster-in .65s cubic-bezier(.2,.8,.2,1) both}
 @keyframes poster-in{from{opacity:0;transform:translateY(34px) scale(.82) rotate(-2deg)}to{opacity:1;transform:none}}
-.poster-pop img{display:block;width:auto;height:auto;max-width:min(94vw,640px);max-height:90vh;border-radius:10px;box-shadow:0 30px 100px #000c}
+.poster-pop img{display:block;width:auto;height:auto;max-width:min(94vw,560px);max-height:calc(90vh - 68px);border-radius:10px;box-shadow:0 30px 100px #000c;border:1px solid rgba(223,185,104,.35)}
+.poster-footer-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.poster-footer-actions .gold-button{min-height:40px;padding:0 18px;border-radius:4px;gap:10px;font-size:12px}
+.paper-poppers-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:82}
 .poster-close{position:absolute;top:-16px;right:-16px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#6f1710;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px #0008;transition:transform .2s,background .2s}
 .poster-close:hover{transform:rotate(90deg) scale(1.08);background:var(--gold)}
 .visit-details small a{color:inherit;text-decoration:underline}
