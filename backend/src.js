@@ -104,13 +104,13 @@ function getContent() {
 }
 const bust = () => { cache = { at: 0, data: cache.data, inflight: null } }
 const defaultGallery = [
-  ['Mutton Biriyani (Jeeraka Samba)', '/dish-mutton-biriyani-new.jpg', 'Signature Dum Biryani'],
-  ['Mutton Kozhupu Kuzhambu', '/dish-mutton-kozhupu-kuzhambu.jpg', 'House Special Gravy'],
-  ['Mutton Kola Urundai', '/dish-mutton-kola-urundai-new.jpg', 'Crispy Starter'],
-  ['Curry Leaf Chicken', '/dish-curry-leaf-chicken-new.jpg', 'Village Style Starter'],
-  ['Chicken Pallipalayam', '/dish-chicken-pallipalayam-new.jpg', 'Kongunadu Special'],
-  ['Sunset', '/dish-sunset-new.jpg', 'Signature Cooler'],
-  ['Green Mint Mojito', '/dish-green-mint-mojito-new.jpg', 'Chilled Cooler'],
+  ['BBQ Chicken', '/dish-bbq-chicken-card.jpg', 'Grill & Tandoor'],
+  ['Pepper Chicken', '/dish-pepper-chicken-card.jpg', 'Signature Starter'],
+  ['Butter Naan', '/dish-butter-naan-card.jpg', 'Tandoor Breads'],
+  ['Parotta', '/dish-parotta-card.jpg', 'South Indian Classic'],
+  ['Paneer Fried Rice', '/dish-paneer-fried-rice-card.jpg', 'Wok & Rice'],
+  ['Mutton Biryani', '/dish-mutton-biryani-card.jpg', 'Signature Dum Biryani'],
+  ['Chicken Lollipop', '/dish-chicken-lollipop-card.jpg', 'Crispy Starter'],
 ]
 // First run only: put the starter gallery into the database so the admin can edit or delete every photo.
 async function seedDefaults() {

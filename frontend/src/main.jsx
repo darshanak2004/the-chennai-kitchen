@@ -1,16 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, CalendarDays, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Facebook, Instagram, MapPin, Menu, Phone, Minus, Plus, Sparkles, Star, Utensils, X, Youtube } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Award, CalendarDays, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Phone, Minus, Plus, Sparkles, Star, Utensils, X, Youtube } from 'lucide-react'
 import './style.css'
 
 const initialGallery = [
-  { id: 'g1', title: 'Mutton Biriyani (Seeraga Samba)', image_url: '/dish-mutton-biriyani-new.jpg', category: 'Signature Dum Biryani' },
-  { id: 'g2', title: 'Mutton Kozhupu Kuzhambu', image_url: '/dish-mutton-kozhupu-kuzhambu.jpg', category: 'House Special Gravy' },
-  { id: 'g3', title: 'Mutton Kola Urundai', image_url: '/dish-mutton-kola-urundai-new.jpg', category: 'Crispy Starter' },
-  { id: 'g4', title: 'Curry Leaf Chicken', image_url: '/dish-curry-leaf-chicken-new.jpg', category: 'Village Style Starter' },
-  { id: 'g5', title: 'Chicken Pallipalayam', image_url: '/dish-chicken-pallipalayam-new.jpg', category: 'Kongunadu Special' },
-  { id: 'g6', title: 'Sunset', image_url: '/dish-sunset-new.jpg', category: 'Signature Cooler' },
-  { id: 'g7', title: 'Green Mint Mojito', image_url: '/dish-green-mint-mojito-new.jpg', category: 'Chilled Cooler' },
+  { id: 'g1', title: 'BBQ Chicken', image_url: '/dish-bbq-chicken-card.jpg', category: 'Grill & Tandoor' },
+  { id: 'g2', title: 'Pepper Chicken', image_url: '/dish-pepper-chicken-card.jpg', category: 'Signature Starter' },
+  { id: 'g3', title: 'Butter Naan', image_url: '/dish-butter-naan-card.jpg', category: 'Tandoor Breads' },
+  { id: 'g4', title: 'Parotta', image_url: '/dish-parotta-card.jpg', category: 'South Indian Classic' },
+  { id: 'g5', title: 'Paneer Fried Rice', image_url: '/dish-paneer-fried-rice-card.jpg', category: 'Wok & Rice' },
+  { id: 'g6', title: 'Mutton Biryani', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
+  { id: 'g7', title: 'Chicken Lollipop', image_url: '/dish-chicken-lollipop-card.jpg', category: 'Crispy Starter' },
 ]
 const BEHIND_THE_FLAMES_ITEMS = [
   { id: 'btf1', title: 'Mutton Biriyani (Jeeraka Samba)', image_url: '/dish-mutton-biriyani-new.jpg', category: 'Signature Dum Biryani' },
@@ -157,7 +157,7 @@ const SIGNATURE_DISHES = [
     category: 'Biryani',
     desc: 'Tender mutton pieces slow cooked with fragrant seeraga samba, aromatic whole spices.',
     badge: "Chef's Special",
-    image: '/dish-mutton-biriyani.jpg'
+    image: '/dish-mutton-biryani-card.jpg'
   },
 
   // 2. Tandoori — full menu
@@ -177,7 +177,7 @@ const SIGNATURE_DISHES = [
     category: 'Tandoori',
     desc: 'Juicy chicken coated in a rich blend of spices, BBQ sauces, slow grilled to perfection for deliciously smoky and savoury taste.',
     badge: 'Smoky BBQ',
-    image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80'
+    image: '/dish-bbq-chicken-card.jpg'
   },
   {
     id: 't3',
@@ -215,7 +215,7 @@ const SIGNATURE_DISHES = [
     category: 'Starters',
     desc: 'Tender chicken lollipops coated with the signature spicy marinade. Fried until crispy and finished with an aromatic flavour.',
     badge: 'Crowd Pleaser',
-    image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=700&q=80'
+    image: '/dish-chicken-lollipop-card.jpg'
   },
   {
     id: 's4',
@@ -338,7 +338,7 @@ const SIGNATURE_DISHES = [
     category: 'Breads',
     desc: 'Fresh from the tandoor, this fluffy naan with melted butter for a rich indulgence.',
     badge: 'Buttery',
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80'
+    image: '/dish-butter-naan-card.jpg'
   },
   {
     id: 'br3',
@@ -557,13 +557,22 @@ function MenuShowcase({ items = SIGNATURE_DISHES, onReserve }) {
   const [hoveredDish, setHoveredDish] = useState(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const tabRefs = useRef({})
+  const didMountRef = useRef(false)
   const [sliderStyle, setSliderStyle] = useState({ left: 0, width: 0 })
 
   useEffect(() => {
     const btn = tabRefs.current[activeCat]
     if (btn) {
       setSliderStyle({ left: btn.offsetLeft, width: btn.offsetWidth })
-      btn.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+      if (didMountRef.current) {
+        const wrap = btn.parentElement
+        if (wrap) {
+          const left = btn.offsetLeft - wrap.clientWidth / 2 + btn.offsetWidth / 2
+          wrap.scrollTo?.({ left: Math.max(0, left), behavior: 'smooth' })
+        }
+      } else {
+        didMountRef.current = true
+      }
     }
   }, [activeCat])
 
@@ -1125,8 +1134,12 @@ function App() {
   const [lightbox, setLightbox] = useState(-1)
   const [loading, setLoading] = useState(true)
   const [menuCardOpen, setMenuCardOpen] = useState(false)
-  const [menuCardPage, setMenuCardPage] = useState(0)
   const reserveBtnRef = useRef(null)
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [])
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1300)
@@ -1377,9 +1390,9 @@ function App() {
               <h2>Signature Dishes &<br/><em>House Specials.</em></h2>
               <p>Crafted with slow patience, hand-ground country spices, and pure golden ghee. Explore our signature creations from each category.</p>
             </div>
-            <button className="menu-card-btn" onClick={() => setMenuCardOpen(true)} aria-label="Open full printed menu card">
-              <Utensils size={15}/>
-              <span>View Full Menu Card</span>
+            <button className="menu-card-btn" onClick={() => setMenuCardOpen(true)} aria-label="Open The Chennai Kitchenn Brochure">
+              <FileText size={15}/>
+              <span>View Brochure</span>
               <ArrowUpRight size={14}/>
             </button>
           </div>
@@ -1654,18 +1667,28 @@ function App() {
     {lightbox >= 0 && lightboxList[lightbox] && <div className="lightbox" role="dialog" aria-modal="true" onClick={e => { if (e.target === e.currentTarget) setLightbox(-1) }}><button className="lb-close" onClick={() => setLightbox(-1)} aria-label="Close"><X size={22}/></button><button className="lb-nav lb-prev" onClick={() => stepLightbox(-1)} aria-label="Previous"><ArrowRight size={22}/></button>{lightboxList[lightbox].media_type === 'video' ? <video key={lightbox} src={lightboxList[lightbox].image_url} controls autoPlay loop playsInline/> : <img key={lightbox} src={lightboxList[lightbox].image_url} alt={lightboxList[lightbox].title}/>}<button className="lb-nav lb-next" onClick={() => stepLightbox(1)} aria-label="Next"><ArrowRight size={22}/></button><p><span>{lightboxList[lightbox].category}</span>{lightboxList[lightbox].title}<em>{lightbox + 1} / {lightboxList.length}</em></p></div>}
     {menuCardOpen && (
       <div className="offer-backdrop" onClick={() => setMenuCardOpen(false)}>
-        <div className="menu-card-pop" role="dialog" aria-modal="true" aria-label="The Chennai Kitchenn Full Menu Card" onClick={e => e.stopPropagation()}>
-          <button className="poster-close" onClick={() => setMenuCardOpen(false)} aria-label="Close menu card"><X size={20}/></button>
-          <div className="menu-card-pages-nav">
-            <button className={menuCardPage === 0 ? 'active' : ''} onClick={() => setMenuCardPage(0)}>
-              Side 1: Biryani · Tandoori · Starters · Gravy · Soup · Breads
-            </button>
-            <button className={menuCardPage === 1 ? 'active' : ''} onClick={() => setMenuCardPage(1)}>
-              Side 2: Chinese · Juice · Ice Cream
-            </button>
+        <div className="menu-card-pop brochure-pop" role="dialog" aria-modal="true" aria-label="The Chennai Kitchenn Brochure" onClick={e => e.stopPropagation()}>
+          <button className="poster-close" onClick={() => setMenuCardOpen(false)} aria-label="Close brochure"><X size={20}/></button>
+          <div className="brochure-bar">
+            <div>
+              <span className="eyebrow" style={{ marginBottom: '4px' }}><span></span> OFFICIAL BROCHURE</span>
+              <h3>The Chennai Kitchenn — Brochure &amp; Menu</h3>
+            </div>
+            <div className="brochure-actions">
+              <a className="brochure-action-btn" href="/the-chennai-kitchenn-brochure.pdf" target="_blank" rel="noreferrer">
+                Open in New Tab <ArrowUpRight size={14}/>
+              </a>
+              <a className="brochure-action-btn primary" href="/the-chennai-kitchenn-brochure.pdf" download="The-Chennai-Kitchenn-Brochure.pdf">
+                <Download size={14}/> Download PDF
+              </a>
+            </div>
           </div>
-          <div className="menu-card-img-container">
-            <img src={menuCardPage === 0 ? '/menu-page1.jpg' : '/menu-page2.jpg'} alt={`The Chennai Kitchenn Complete Menu Card Side ${menuCardPage + 1}`} />
+          <div className="brochure-viewer-wrap">
+            <iframe
+              title="The Chennai Kitchenn Brochure PDF"
+              src="/the-chennai-kitchenn-brochure.pdf#view=FitH"
+              className="brochure-iframe"
+            />
           </div>
         </div>
       </div>
