@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, CalendarDays, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Phone, Minus, Plus, Sparkles, Star, Utensils, X, Youtube } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, X, Youtube } from 'lucide-react'
 import './style.css'
 
 const initialGallery = [
@@ -29,7 +29,6 @@ const CONTACT_PHONE_RAW = '917305064463'
 const CONTACT_EMAIL = 'info@svrl.in'
 const MAP_LINK = 'https://maps.app.goo.gl/5iT5QwruCUdtScrf7'
 const GOOGLE_REVIEWS_URL = 'https://share.google/g62RdgYgHKPjR43T6'
-const POSTER = '/poster.jpg'
 const PAGES = ['home', 'about', 'menu', 'gallery', 'contact', 'admin']
 const TITLES = { home: 'A taste of home', about: 'About us', menu: 'Our Menu & Specials', gallery: 'Gallery', contact: 'Reserve a table & contact', admin: 'Admin' }
 const routeOf = () => { const p = HASH ? window.location.hash.slice(1) : window.location.pathname.replace(/^\/|\/$/g, ''); return PAGES.includes(p) ? p : 'home' }
@@ -507,106 +506,73 @@ function HeroSequence({ onStage }) {
   return <canvas className="hero-canvas" ref={canvasRef} aria-label="Biryani being served, from the supplied hero sequence" role="img" />
 }
 
-function PaperPoppers() {
-  const canvasRef = useRef(null)
+function OpeningFeature() {
+  const [playing, setPlaying] = useState(false)
+  const videoRef = useRef(null)
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    const ctx = canvas?.getContext('2d')
-    if (!canvas || !ctx) return
-
-    let rafId = 0
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const resize = () => {
-      canvas.width = Math.round(window.innerWidth * dpr)
-      canvas.height = Math.round(window.innerHeight * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    if (playing && videoRef.current) {
+      videoRef.current.muted = false
+      videoRef.current.play().catch(() => {})
     }
-    resize()
-    window.addEventListener('resize', resize)
+  }, [playing])
 
-    const colors = ['#dfb968', '#efce88', '#fce5b2', '#982018', '#d93829', '#f5eee7', '#16875b', '#e67e22']
-    const particles = []
-    const spawnCannon = (originX, originY, baseAngle, spread, count, minSpeed, maxSpeed) => {
-      for (let i = 0; i < count; i++) {
-        const angle = baseAngle + (Math.random() - 0.5) * spread
-        const speed = minSpeed + Math.random() * (maxSpeed - minSpeed)
-        particles.push({
-          x: originX,
-          y: originY,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          w: 7 + Math.random() * 8,
-          h: 4 + Math.random() * 6,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.25,
-          tilt: Math.random() * Math.PI * 2,
-          vTilt: 0.08 + Math.random() * 0.14,
-          drag: 0.975 + Math.random() * 0.012,
-          gravity: 0.22 + Math.random() * 0.14,
-          alpha: 1,
-          shape: Math.random() > 0.22 ? 'rect' : 'circle',
-        })
-      }
-    }
-
-    const w = window.innerWidth
-    const h = window.innerHeight
-    const speedMax = Math.max(18, Math.min(34, w * 0.026))
-    const speedMin = speedMax * 0.45
-    // Sideways party poppers shooting horizontally inward from both left and right edges
-    spawnCannon(-10, h * 0.38, -0.15, 0.55, 42, speedMin, speedMax)
-    spawnCannon(-10, h * 0.62, -0.28, 0.55, 42, speedMin, speedMax)
-    spawnCannon(w + 10, h * 0.38, Math.PI + 0.15, 0.55, 42, speedMin, speedMax)
-    spawnCannon(w + 10, h * 0.62, Math.PI + 0.28, 0.55, 42, speedMin, speedMax)
-    // Second celebratory sideways volley shortly after popup settles
-    const timer = setTimeout(() => {
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      const sMax = Math.max(16, Math.min(30, vw * 0.022))
-      const sMin = sMax * 0.45
-      spawnCannon(-10, vh * 0.48, -0.22, 0.6, 36, sMin, sMax)
-      spawnCannon(vw + 10, vh * 0.48, Math.PI + 0.22, 0.6, 36, sMin, sMax)
-    }, 240)
-
-    const tick = () => {
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      ctx.clearRect(0, 0, vw, vh)
-      let alive = 0
-      for (const p of particles) {
-        p.vx *= p.drag
-        p.vy = p.vy * p.drag + p.gravity
-        p.x += p.vx
-        p.y += p.vy
-        p.rot += p.vRot
-        p.tilt += p.vTilt
-        if (p.y > vh * 0.85) p.alpha -= 0.018
-        if (p.alpha <= 0 || p.y > vh + 40) continue
-        alive++
-        ctx.save()
-        ctx.globalAlpha = Math.max(0, p.alpha)
-        ctx.translate(p.x, p.y)
-        ctx.rotate(p.rot)
-        ctx.scale(1, Math.cos(p.tilt))
-        ctx.fillStyle = p.color
-        if (p.shape === 'rect') ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h)
-        else { ctx.beginPath(); ctx.arc(0, 0, p.w * 0.36, 0, Math.PI * 2); ctx.fill() }
-        ctx.restore()
-      }
-      if (alive > 0) rafId = requestAnimationFrame(tick)
-    }
-    rafId = requestAnimationFrame(tick)
-
-    return () => {
-      clearTimeout(timer)
-      if (rafId) cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-
-  return <canvas ref={canvasRef} className="paper-poppers-canvas" aria-hidden="true" />
+  return (
+    <section className="opening-section" id="opening">
+      <div className="opening-grid">
+        <div className="opening-copy reveal">
+          <span className="eyebrow dark"><span></span> GRAND OPENING CELEBRATION</span>
+          <h2>The day our<br/><em>doors opened.</em></h2>
+          <p className="opening-caption">
+            Family, tradition, and the first pots of steaming dum biryani in Ambattur. Press play to relive the warmth and celebration of our opening morning.
+          </p>
+          <div className="opening-actions">
+            <a className="opening-directions-link" href={MAP_LINK} target="_blank" rel="noreferrer">
+              <MapPin size={16}/>
+              <span>Get Directions</span>
+              <ArrowUpRight size={15}/>
+            </a>
+          </div>
+        </div>
+        <div className="opening-media-col reveal">
+          <div className="opening-video-frame">
+            {playing ? (
+              <video
+                ref={videoRef}
+                className="opening-video-player"
+                src="/opening-celebration.mp4"
+                poster="/opening-celebration-poster.jpg"
+                controls
+                autoPlay
+                playsInline
+                aria-label="The Chennai Kitchenn opening ceremony video"
+              />
+            ) : (
+              <div className="opening-poster-cover">
+                <img
+                  src="/opening-celebration-poster.jpg"
+                  alt="Still frame from The Chennai Kitchenn opening ceremony video"
+                  className="opening-still-img"
+                />
+                <div className="opening-still-overlay" />
+                <button
+                  type="button"
+                  className="opening-play-btn"
+                  onClick={() => setPlaying(true)}
+                  aria-label="Play opening ceremony video with sound"
+                >
+                  <span className="opening-play-circle">
+                    <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
+                  </span>
+                  <span className="opening-play-label">Play Video</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function AdminPage({
@@ -964,9 +930,12 @@ function App() {
   const [heroStage, setHeroStage] = useState(0)
   const [lightbox, setLightbox] = useState(-1)
   const [loading, setLoading] = useState(true)
-  const [posterOpen, setPosterOpen] = useState(false)
   const [menuCardOpen, setMenuCardOpen] = useState(false)
+  const [dateOpen, setDateOpen] = useState(false)
+  const [timeOpen, setTimeOpen] = useState(false)
   const reserveBtnRef = useRef(null)
+  const dateFieldRef = useRef(null)
+  const timeFieldRef = useRef(null)
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -974,19 +943,24 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false)
-      if (route !== 'admin') setPosterOpen(true)
-    }, 1300)
+    const timer = setTimeout(() => setLoading(false), 1300)
     return () => clearTimeout(timer)
   }, [])
 
   useEffect(() => {
-    if (!posterOpen) return
-    const onKey = e => { if (e.key === 'Escape') setPosterOpen(false) }
+    if (!dateOpen && !timeOpen) return
+    const onPointerDown = e => {
+      if (dateFieldRef.current && !dateFieldRef.current.contains(e.target)) setDateOpen(false)
+      if (timeFieldRef.current && !timeFieldRef.current.contains(e.target)) setTimeOpen(false)
+    }
+    const onKey = e => { if (e.key === 'Escape') { setDateOpen(false); setTimeOpen(false) } }
+    document.addEventListener('mousedown', onPointerDown)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [posterOpen])
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [dateOpen, timeOpen])
 
   useEffect(() => {
     const btn = reserveBtnRef.current
@@ -1173,6 +1147,7 @@ function App() {
         </div>
       </section>
   )
+  const openingSection = <OpeningFeature />
   const marqueeSection = <PressMarquee />
   const introSection = (
       <section className="intro-section" id="story"><div className="intro-copy reveal"><h2>Real, traditional<br/><em>home-style food.</em></h2><div className="intro-text"><p>The Chennai Kitchenn began with a simple thought: authentic, traditional home-style food has become hard to find in Chennai. We are a brand-new restaurant, not a franchise, built around that one idea.</p><p>Our menu serves both Veg and Non-Veg dishes, with biryani and rice in both Seeraga Samba and Basmati. Our chefs are traditional cooks we have hired from various regions.</p><button className="text-link" onClick={() => jumpTo('menu')}>Explore our menu <ArrowRight size={16}/></button></div></div>
@@ -1379,36 +1354,104 @@ function App() {
                 <input name="name" value={form.name} onChange={updateForm} placeholder="What should we call you?" required maxLength="100"/>
               </label>
 
-              <div className="form-row">
-                <label>Date
-                  <select name="date" value={form.date} onChange={updateForm} required>
-                    <option value="" disabled>Select reservation date</option>
-                    {DATE_OPTIONS.map(d => (
-                      <option key={d.value} value={d.value}>{d.label}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              <div className="booking-picker-group">
-                <span className="booking-picker-label"><Clock3 size={13}/> Choose preferred time slot</span>
-                <div className="time-slots-grid">
-                  {TIME_SLOTS.map(t => {
-                    const isSelected = form.time === t
-                    return (
-                      <button
-                        key={t}
-                        type="button"
-                        className={`time-slot-chip ${isSelected ? 'selected' : ''}`}
-                        onClick={() => setForm({ ...form, time: t })}
-                      >
-                        {isSelected && <Check className="chip-check" size={13} strokeWidth={3} />}
-                        <span>{t}</span>
-                      </button>
-                    )
-                  })}
+              <div className="form-row picker-row">
+                <div className="picker-field" ref={dateFieldRef}>
+                  <label htmlFor="reserve-date-btn">Date</label>
+                  <div className={`picker-control ${dateOpen ? 'open' : ''}`}>
+                    <button
+                      id="reserve-date-btn"
+                      type="button"
+                      className={`picker-trigger ${!form.date ? 'placeholder' : ''}`}
+                      onClick={() => { setDateOpen(o => !o); setTimeOpen(false) }}
+                      aria-label="Select reservation date"
+                      aria-expanded={dateOpen}
+                      aria-haspopup="listbox"
+                    >
+                      <span>{DATE_OPTIONS.find(d => d.value === form.date)?.label || 'Select reservation date'}</span>
+                      <ChevronDown size={15} className="picker-caret" />
+                    </button>
+                    <button
+                      type="button"
+                      className="picker-icon-btn"
+                      onClick={() => { setDateOpen(o => !o); setTimeOpen(false) }}
+                      aria-label="Open date options"
+                      aria-expanded={dateOpen}
+                    >
+                      <Calendar size={18} />
+                    </button>
+                  </div>
+                  {dateOpen && (
+                    <div className="picker-dropdown" role="listbox" aria-label="Reservation date options">
+                      {DATE_OPTIONS.map(d => {
+                        const isSelected = form.date === d.value
+                        return (
+                          <button
+                            key={d.value}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            className={`picker-option ${isSelected ? 'selected' : ''}`}
+                            onClick={() => { setForm({ ...form, date: d.value }); setDateOpen(false) }}
+                          >
+                            <span>{d.label}</span>
+                            {isSelected && <Check size={14} />}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  )}
+                  {!form.date && <small className="picker-hint">* Please choose a date</small>}
                 </div>
-                {!form.time && <small style={{ color: '#d9a38f', fontSize: '10px' }}>* Please pick a slot above</small>}
+
+                <div className="picker-field" ref={timeFieldRef}>
+                  <label htmlFor="reserve-time-btn">Time</label>
+                  <div className={`picker-control ${timeOpen ? 'open' : ''}`}>
+                    <button
+                      id="reserve-time-btn"
+                      type="button"
+                      className={`picker-trigger ${!form.time ? 'placeholder' : ''}`}
+                      onClick={() => { setTimeOpen(o => !o); setDateOpen(false) }}
+                      aria-label="Select reservation time"
+                      aria-expanded={timeOpen}
+                      aria-haspopup="listbox"
+                    >
+                      <span>{form.time || 'Select preferred time'}</span>
+                      <ChevronDown size={15} className="picker-caret" />
+                    </button>
+                    <button
+                      type="button"
+                      className="picker-icon-btn"
+                      onClick={() => { setTimeOpen(o => !o); setDateOpen(false) }}
+                      aria-label="Open time options"
+                      aria-expanded={timeOpen}
+                    >
+                      <Clock3 size={18} />
+                    </button>
+                  </div>
+                  {timeOpen && (
+                    <div className="picker-dropdown time-dropdown" role="listbox" aria-label="Reservation time options">
+                      <div className="time-slots-grid">
+                        {TIME_SLOTS.map(t => {
+                          const isSelected = form.time === t
+                          return (
+                            <button
+                              key={t}
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              className={`time-slot-chip ${isSelected ? 'selected' : ''}`}
+                              onClick={() => { setForm({ ...form, time: t }); setTimeOpen(false) }}
+                            >
+                              {isSelected && <Check className="chip-check" size={13} strokeWidth={3} />}
+                              <span>{t}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {!form.time && <small className="picker-hint">* Please choose a time slot</small>}
+                </div>
               </div>
 
               <div className="booking-picker-group">
@@ -1434,7 +1477,7 @@ function App() {
                 <input name="note" value={form.note} onChange={updateForm} placeholder="A birthday, window seat, extra spicy…" maxLength="500"/>
               </label>
 
-              <button className="gold-button submit-button" type="submit" disabled={bookingState === 'sending' || !form.time}>
+              <button className="gold-button submit-button" type="submit" disabled={bookingState === 'sending' || !form.date || !form.time}>
                 {bookingState === 'sending' ? 'Sending…' : 'Request your table'}<ArrowRight size={17}/>
               </button>
               {bookingState === 'offline' && <p className="form-message">WhatsApp is ready. Connect the backend to save reservations.</p>}
@@ -1476,7 +1519,7 @@ function App() {
     </div>
 
     <main key={page} className="page page-transition">
-      {page === 'home' && <>{heroSection}{visitSection}{introSection}{menuSection}{gallerySection}{reviewsSection}{reserveSection}</>}
+      {page === 'home' && <>{heroSection}{openingSection}{introSection}{menuSection}{gallerySection}{reviewsSection}{reserveSection}{visitSection}</>}
       {page === 'about' && <>{introSection}{quoteSection}{reviewsSection}</>}
       {page === 'menu' && <>{menuSection}</>}
       {page === 'gallery' && <>{gallerySection}</>}
@@ -1524,23 +1567,6 @@ function App() {
     <a className="whatsapp-float" href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp"><span className="wa-pulse"></span><WaIcon/><span>Chat with us</span></a>
 
     {lightbox >= 0 && lightboxList[lightbox] && <div className="lightbox" role="dialog" aria-modal="true" onClick={e => { if (e.target === e.currentTarget) setLightbox(-1) }}><button className="lb-close" onClick={() => setLightbox(-1)} aria-label="Close"><X size={22}/></button><button className="lb-nav lb-prev" onClick={() => stepLightbox(-1)} aria-label="Previous"><ArrowRight size={22}/></button>{lightboxList[lightbox].media_type === 'video' ? <video key={lightbox} src={lightboxList[lightbox].image_url} controls autoPlay loop playsInline/> : <img key={lightbox} src={lightboxList[lightbox].image_url} alt={lightboxList[lightbox].title}/>}<button className="lb-nav lb-next" onClick={() => stepLightbox(1)} aria-label="Next"><ArrowRight size={22}/></button><p><span>{lightboxList[lightbox].category}</span>{lightboxList[lightbox].title}<em>{lightbox + 1} / {lightboxList.length}</em></p></div>}
-    {posterOpen && (
-      <div className="offer-backdrop" onClick={() => setPosterOpen(false)}>
-        <PaperPoppers />
-        <div className="poster-pop" role="dialog" aria-modal="true" aria-label="The Chennai Kitchenn Grand Opening Offer Poster" onClick={e => e.stopPropagation()}>
-          <button className="poster-close" onClick={() => setPosterOpen(false)} aria-label="Close offer poster"><X size={20}/></button>
-          <img src={POSTER} alt="The Chennai Kitchenn — Grand Opening 50% OFF Offer Poster" />
-          <div className="poster-footer-actions">
-            <button
-              className="gold-button"
-              onClick={() => { setPosterOpen(false); jumpTo('reserve') }}
-            >
-              Reserve Opening Day Table <ArrowRight size={15}/>
-            </button>
-          </div>
-        </div>
-      </div>
-    )}
     {menuCardOpen && (
       <div className="offer-backdrop" onClick={() => setMenuCardOpen(false)}>
         <div className="menu-card-pop brochure-pop" role="dialog" aria-modal="true" aria-label="The Chennai Kitchenn Brochure" onClick={e => e.stopPropagation()}>
