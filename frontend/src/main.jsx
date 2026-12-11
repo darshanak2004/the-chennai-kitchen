@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, X, Youtube } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Pause, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, Volume2, VolumeX, X, Youtube } from 'lucide-react'
 import './style.css'
 
 const initialGallery = [
@@ -507,22 +507,67 @@ function HeroSequence({ onStage }) {
 }
 
 function OpeningFeature() {
-  const [playing, setPlaying] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isMuted, setIsMuted] = useState(true)
   const videoRef = useRef(null)
   const bgVideoRef = useRef(null)
 
-  useEffect(() => {
-    if (playing && videoRef.current) {
-      videoRef.current.muted = false
-      videoRef.current.play().catch(() => {})
-      bgVideoRef.current?.play().catch(() => {})
+  const handleOpenVideo = () => {
+    setExpanded(true)
+    setIsMuted(true)
+    setIsPaused(false)
+  }
+
+  const handleCloseVideo = () => {
+    if (videoRef.current) {
+      videoRef.current.pause()
+      videoRef.current.currentTime = 0
     }
-  }, [playing])
+    if (bgVideoRef.current) {
+      bgVideoRef.current.pause()
+      bgVideoRef.current.currentTime = 0
+    }
+    setExpanded(false)
+    setIsPaused(false)
+    setIsMuted(true)
+  }
+
+  const togglePlayPause = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) v.play().catch(() => {})
+    else v.pause()
+  }
+
+  const toggleSound = () => {
+    setIsMuted(prev => {
+      const next = !prev
+      if (videoRef.current) videoRef.current.muted = next
+      return next
+    })
+  }
+
+  useEffect(() => {
+    if (!expanded) return
+    const v = videoRef.current
+    const bg = bgVideoRef.current
+    if (v) {
+      v.muted = true
+      v.play().catch(() => {})
+    }
+    bg?.play().catch(() => {})
+    const onKey = e => { if (e.key === 'Escape') handleCloseVideo() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [expanded])
 
   const syncPlay = () => {
+    setIsPaused(false)
     bgVideoRef.current?.play().catch(() => {})
   }
   const syncPause = () => {
+    setIsPaused(true)
     bgVideoRef.current?.pause()
   }
   const syncTime = () => {
@@ -538,81 +583,119 @@ function OpeningFeature() {
 
   return (
     <section className="opening-section" id="opening">
-      <div className="opening-grid">
-        <div className="opening-copy reveal">
-          <span className="eyebrow dark"><span></span> GRAND OPENING CELEBRATION</span>
-          <h2>The day our<br/><em>doors opened.</em></h2>
-          <p className="opening-caption">
-            Family, tradition, and the first pots of steaming dum biryani in Ambattur. Press play to relive the warmth and celebration of our opening morning.
-          </p>
-          <div className="opening-actions">
-            <a className="opening-directions-link" href={MAP_LINK} target="_blank" rel="noreferrer">
-              <MapPin size={16}/>
-              <span>Get Directions</span>
-              <ArrowUpRight size={15}/>
-            </a>
+      <div className={`opening-stage ${expanded ? 'expanded' : ''}`}>
+        {/* Shared Ambient Blurred Still + Poster Layer (fades/slides away on Play) */}
+        <div className={`opening-poster-layer ${expanded ? 'hidden' : ''}`} aria-hidden={expanded}>
+          <img
+            src="/opening-celebration-poster.jpg"
+            alt=""
+            aria-hidden="true"
+            className="opening-bg-blur"
+          />
+          <img
+            src="/opening-celebration-poster.jpg"
+            alt="Still frame from The Chennai Kitchenn grand opening ceremony"
+            className="opening-poster-still"
+          />
+          <div className="opening-poster-scrim" />
+          <div className="opening-overlay-content">
+            <div className="opening-overlay-text">
+              <span className="eyebrow opening-eyebrow"><span></span> GRAND OPENING CELEBRATION · AMBATTUR</span>
+              <h2>The day our<br/><em>doors opened.</em></h2>
+              <p className="opening-caption">
+                Family, blessings, and the first steaming handis of dum biryani in Ambattur. Press play to watch our opening morning celebration.
+              </p>
+              <a
+                className="opening-directions-link"
+                href={MAP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={expanded ? -1 : 0}
+              >
+                <MapPin size={16}/>
+                <span>Get Directions</span>
+                <ArrowUpRight size={15}/>
+              </a>
+            </div>
+            <div className="opening-play-wrap">
+              <button
+                type="button"
+                className="opening-play-btn"
+                onClick={handleOpenVideo}
+                tabIndex={expanded ? -1 : 0}
+                aria-label="Play opening ceremony video"
+              >
+                <span className="opening-play-circle">
+                  <Play size={28} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
+                </span>
+                <span className="opening-play-label">Play Video</span>
+              </button>
+            </div>
           </div>
         </div>
-        <div className="opening-media-col reveal">
-          <div className="opening-video-frame">
-            {playing ? (
-              <div className="opening-video-stage">
-                <video
-                  ref={bgVideoRef}
-                  className="opening-bg-blur"
-                  src="/opening-celebration.mp4"
-                  poster="/opening-celebration-poster.jpg"
-                  muted
-                  loop
-                  playsInline
-                  aria-hidden="true"
-                />
-                <div className="opening-bg-tint" aria-hidden="true" />
-                <video
-                  ref={videoRef}
-                  className="opening-video-player"
-                  src="/opening-celebration.mp4"
-                  poster="/opening-celebration-poster.jpg"
-                  controls
-                  autoPlay
-                  playsInline
-                  onPlay={syncPlay}
-                  onPause={syncPause}
-                  onEnded={syncPause}
-                  onSeeked={syncTime}
-                  onRateChange={syncRate}
-                  aria-label="The Chennai Kitchenn opening ceremony video"
-                />
-              </div>
-            ) : (
-              <div className="opening-poster-cover">
-                <img
-                  src="/opening-celebration-poster.jpg"
-                  alt=""
-                  aria-hidden="true"
-                  className="opening-bg-blur"
-                />
-                <div className="opening-bg-tint" aria-hidden="true" />
-                <img
-                  src="/opening-celebration-poster.jpg"
-                  alt="Still frame from The Chennai Kitchenn opening ceremony video"
-                  className="opening-still-img"
-                />
-                <div className="opening-still-overlay" />
+
+        {/* Expanded Video Reveal Layer */}
+        <div className={`opening-video-layer ${expanded ? 'visible' : ''}`} aria-hidden={!expanded}>
+          {expanded && (
+            <>
+              <video
+                ref={bgVideoRef}
+                className="opening-bg-blur"
+                src="/opening-celebration.mp4"
+                poster="/opening-celebration-poster.jpg"
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+              />
+              <div className="opening-bg-tint" aria-hidden="true" />
+              <div className="opening-expanded-bar">
                 <button
                   type="button"
-                  className="opening-play-btn"
-                  onClick={() => setPlaying(true)}
-                  aria-label="Play opening ceremony video with sound"
+                  className="opening-ctrl-btn"
+                  onClick={togglePlayPause}
+                  aria-label={isPaused ? 'Resume opening video' : 'Pause opening video'}
                 >
-                  <span className="opening-play-circle">
-                    <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
-                  </span>
-                  <span className="opening-play-label">Play Video</span>
+                  {isPaused ? <Play size={15} fill="currentColor"/> : <Pause size={15}/>}
+                  <span>{isPaused ? 'Play' : 'Pause'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="opening-ctrl-btn"
+                  onClick={toggleSound}
+                  aria-label={isMuted ? 'Unmute video sound' : 'Mute video sound'}
+                >
+                  {isMuted ? <VolumeX size={15}/> : <Volume2 size={15}/>}
+                  <span>{isMuted ? 'Tap for Sound' : 'Sound On'}</span>
+                </button>
+                <button
+                  type="button"
+                  className="opening-ctrl-btn close"
+                  onClick={handleCloseVideo}
+                  aria-label="Close expanded opening video"
+                >
+                  <X size={16}/>
+                  <span>Close</span>
                 </button>
               </div>
-            )}
-          </div>
+              <video
+                ref={videoRef}
+                className="opening-video-player"
+                src="/opening-celebration.mp4"
+                poster="/opening-celebration-poster.jpg"
+                controls
+                muted={isMuted}
+                playsInline
+                onPlay={syncPlay}
+                onPause={syncPause}
+                onEnded={syncPause}
+                onSeeked={syncTime}
+                onRateChange={syncRate}
+                onVolumeChange={e => setIsMuted(e.currentTarget.muted || e.currentTarget.volume === 0)}
+                aria-label="The Chennai Kitchenn opening ceremony video"
+              />
+            </>
+          )}
         </div>
       </div>
     </section>
