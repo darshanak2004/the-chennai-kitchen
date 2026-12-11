@@ -23,8 +23,12 @@ const BEHIND_THE_FLAMES_ITEMS = [
   { id: 'btf8', title: 'Warm Heritage Decor & Mural', image_url: '/interior-ambience-4.jpg', category: 'Interior Craft' },
 ]
 const HASH = !!window.__HASH_ROUTER
-const ADDRESS = '35X9+VX5, Sai Nagar, Ambattur Industrial Estate, Chennai, Tamil Nadu 600058'
+const ADDRESS = 'Near Ambattur Industrial Estate Bus Stand, Sai Nagar, MTH Road, Chennai 600058'
+const CONTACT_PHONE = '+91 73050 64463'
+const CONTACT_PHONE_RAW = '917305064463'
+const CONTACT_EMAIL = 'info@svrl.in'
 const MAP_LINK = 'https://maps.app.goo.gl/5iT5QwruCUdtScrf7'
+const GOOGLE_REVIEWS_URL = 'https://share.google/g62RdgYgHKPjR43T6'
 const POSTER = '/poster.jpg'
 const PAGES = ['home', 'about', 'menu', 'gallery', 'contact', 'admin']
 const TITLES = { home: 'A taste of home', about: 'About us', menu: 'Our Menu & Specials', gallery: 'Gallery', contact: 'Reserve a table & contact', admin: 'Admin' }
@@ -51,17 +55,17 @@ const socials = [
   { name: 'X (Twitter)', url: 'https://x.com/thechennaikitchen', Icon: XIcon },
 ]
 const heroStages = [
-  { title: <>Piled high,<br/>made fresh.</>, text: 'Basmati, golden fried onions and boiled egg, layered in a heavy pot and sealed on dum.' },
-  { title: <>Served<br/>with care.</>, text: 'Every piece of spiced chicken is lifted and placed by hand, so each plate leaves the kitchen looking its best.' },
-  { title: <>Fragrance<br/>first.</>, text: 'Lift the lid and the whole room knows. Slow-cooked, smoky and still steaming.' },
-  { title: <>Your table<br/>is waiting.</>, text: 'Tables for two to twelve. Reserve in under a minute and we will set it for you.' },
+  { title: <>Authentic<br/>home-style food.</>, text: 'Real, traditional home-style food of Chennai. Veg & Non-Veg biryanis crafted in both Seeraga Samba and Basmati.' },
+  { title: <>Cooked by<br/>traditional chefs.</>, text: 'A brand-new restaurant, not a franchise — bringing regional home-style recipes straight to your table.' },
+  { title: <>Seeraga Samba<br/>&amp; Basmati.</>, text: 'Two signature rice varieties, smoky tandoor grills, coastal seafood, curries, flaky parottas, and classic desserts.' },
+  { title: <>Near Ambattur<br/>Bus Stand.</>, text: 'Surrounded by 8–9 IT companies and factories so a proper home-style meal, Veg or Non-Veg, is never far from your desk.' },
 ]
 const WaIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 const faqs = [
-  ['Do I need to book a table?', 'Walk-ins are always welcome, but a reservation helps us have your table ready. Use the form above for parties of up to twelve.'],
-  ['Can you accommodate dietary requirements?', 'We’re happy to help. Add your dietary needs in the special notes when you reserve, or speak with our team before ordering.'],
-  ['Do you have vegetarian options?', 'Yes. Our menu includes vegetarian favourites alongside our biryanis and house specials. Ask our team about today’s selection.'],
-  ['Can I contact you on WhatsApp?', 'Absolutely. Tap the green WhatsApp button to start a conversation with our team.'],
+  ['Do you serve both Vegetarian and Non-Vegetarian dishes?', 'Yes! We are the only restaurant within 3 km of Ambattur Industrial Estate serving both authentic Veg and Non-Veg meals — from Veg Dum Biryani, Paneer & Mushroom specials, and Veg Meals to Mutton, Chicken, and Seafood feasts.'],
+  ['Which rice varieties are available for Biryani?', 'You can enjoy our biryanis and rice dishes prepared in both aromatic Seeraga Samba and long-grain Basmati, cooked fresh daily by traditional cooks from various regions.'],
+  ['Where are you located and do you welcome walk-ins?', 'We are right near the Ambattur Industrial Estate Bus Stand, surrounded by 8–9 IT companies and factories. Walk-ins are always welcome, or reserve your table above for groups up to 12+.'],
+  ['How can I call or message you for bookings?', `Call us directly at ${CONTACT_PHONE}, email ${CONTACT_EMAIL}, or tap the green WhatsApp button to chat with our team instantly.`],
 ]
 const reviews = [
   {
@@ -104,6 +108,13 @@ const reviews = [
 
 const TIME_SLOTS = ['12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM', '9:00 PM', '9:30 PM']
 const GUEST_OPTIONS = ['1', '2', '3', '4', '5', '6', '8', '10', '12+']
+const DATE_OPTIONS = Array.from({ length: 30 }, (_, i) => {
+  const d = new Date()
+  d.setDate(d.getDate() + i)
+  const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const label = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
+  return { value, label: i === 0 ? `Today · ${label}` : i === 1 ? `Tomorrow · ${label}` : label }
+})
 
 const PRESS_MENTIONS = [
   { quote: 'The most authentic dum biryani in Chennai', source: 'The Hindu Metroplus' },
@@ -113,391 +124,107 @@ const PRESS_MENTIONS = [
   { quote: 'Every grain of basmati carries the fragrance of whole spices', source: 'Vikatan Gastronomy' },
 ]
 
+const MENU_CATEGORIES = ['Biryani', 'Rice', 'Starters', 'Grill & Tandoor', 'Chicken, Mutton & Seafood', 'Main Course', 'Breads', 'Desserts & Drinks']
+
 const SIGNATURE_DISHES = [
-  // 1. Biryani — full menu
-  {
-    id: 'b1',
-    name: 'Plain Biriyani',
-    price: '\u20b9199',
-    category: 'Biryani',
-    desc: 'Premium flavourful long-grain rice or seeraga samba rice delicately seasoned with whole spices, herbs and rich Indian flavours.',
-    badge: 'Veg Option',
-    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'b2',
-    name: 'Egg Biriyani',
-    price: '\u20b9229',
-    category: 'Biryani',
-    desc: 'Classic flavourful biriyani rice paired with boiled eggs, infused with aromatic spices, served with perfectly cooked biriyani.',
-    badge: 'Classic',
-    image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'b3',
-    name: 'Chicken Biriyani (Basmathi)',
-    price: '\u20b9259',
-    category: 'Biryani',
-    desc: 'Traditional authentic chicken biriyani with tender chicken pieces layered with Basmati rice, fresh and aromatic seasonings.',
-    badge: 'House Special',
-    image: '/dish-mutton-biriyani-new.jpg'
-  },
-  {
-    id: 'b4',
-    name: 'Chilli 65 Biriyani',
-    price: '\u20b9259',
-    category: 'Biryani',
-    desc: 'Fragrant biriyani rice topped with crispy chicken 65, tossed in flavourful masala.',
-    badge: 'Spicy Fusion',
-    image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'b5',
-    name: 'Mutton Biriyani (Jeeraka Samba)',
-    price: '\u20b9329',
-    category: 'Biryani',
-    desc: 'Tender mutton pieces slow cooked with fragrant seeraga samba, aromatic whole spices.',
-    badge: "Chef's Special",
-    image: '/dish-mutton-biryani-card.jpg'
-  },
+  // 1. Biryani (Seeraga Samba & Basmati)
+  { id: 'b1', name: 'Mutton Dum Biryani', category: 'Biryani', veg: false, badge: 'Seeraga Samba / Basmati', desc: 'Authentic home-style tender mutton slow-cooked on dum with whole spices.', image: '/dish-mutton-biryani-card.jpg' },
+  { id: 'b2', name: 'Chicken Dum Biryani', category: 'Biryani', veg: false, badge: 'Seeraga Samba / Basmati', desc: 'Succulent chicken layered with fragrant rice in traditional Chennai home style.', image: '/dish-mutton-biriyani-new.jpg' },
+  { id: 'b3', name: 'Chicken 65 Biryani', category: 'Biryani', veg: false, badge: 'Seeraga Samba / Basmati', desc: 'Aromatic biryani rice topped with crisp, spiced Chicken 65.', image: '/dish-mutton-biriyani-new.jpg' },
+  { id: 'b4', name: 'Egg Biryani', category: 'Biryani', veg: false, badge: 'Seeraga Samba / Basmati', desc: 'Classic spice-infused dum biryani served with boiled eggs and raita.', image: '/dish-mutton-biriyani-new.jpg' },
+  { id: 'b5', name: 'Prawn Biryani', category: 'Biryani', veg: false, badge: 'Seeraga Samba / Basmati', desc: 'Coastal spiced prawns folded into slow-cooked Seeraga Samba or Basmati rice.', image: '/dish-mutton-biryani-card.jpg' },
+  { id: 'b6', name: 'Fish Biryani', category: 'Biryani', veg: false, badge: 'Seeraga Samba / Basmati', desc: 'Delicate spiced fish fillets layered with fragrant South Indian masala rice.', image: '/dish-mutton-biryani-card.jpg' },
+  { id: 'b7', name: 'Veg Dum Biryani', category: 'Biryani', veg: true, badge: 'Seeraga Samba / Basmati', desc: 'Garden vegetables slow-steamed with whole spices and saffron-kissed rice.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'b8', name: 'Paneer Biryani', category: 'Biryani', veg: true, badge: 'Seeraga Samba / Basmati', desc: 'Soft marinated paneer cubes layered with traditional aromatic biryani rice.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'b9', name: 'Mushroom Biryani', category: 'Biryani', veg: true, badge: 'Seeraga Samba / Basmati', desc: 'Earthy mushrooms cooked on dum with freshly ground South Indian spices.', image: '/dish-paneer-fried-rice-card.jpg' },
 
-  // 2. Tandoori — full menu
-  {
-    id: 't1',
-    name: 'Tandoori',
-    price: '\u20b9149 / \u20b9299 / \u20b9599',
-    category: 'Tandoori',
-    desc: 'Perfectly marinated chicken, roasted tandoori with aromatic spices for a deliciously smoky and flavourful finish.',
-    badge: 'Smoky & Spiced',
-    image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 't2',
-    name: 'Spcl BBQ Chicken',
-    price: '\u20b9149 / \u20b9299 / \u20b9599',
-    category: 'Tandoori',
-    desc: 'Juicy chicken coated in a rich blend of spices, BBQ sauces, slow grilled to perfection for deliciously smoky and savoury taste.',
-    badge: 'Smoky BBQ',
-    image: '/dish-bbq-chicken-card.jpg'
-  },
-  {
-    id: 't3',
-    name: 'Spcl Grill Chicken',
-    price: '\u20b9149 / \u20b9299 / \u20b9599',
-    category: 'Tandoori',
-    desc: 'Perfectly marinated chicken, seasoned with handpicked spices and grilled until tender, juicy and delicious.',
-    badge: 'Tender & Juicy',
-    image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=700&q=80'
-  },
+  // 2. Rice
+  { id: 'r1', name: 'Ghee Rice', category: 'Rice', veg: true, badge: 'Vegetarian', desc: 'Fragrant rice tempered in pure golden ghee, cashews, and mild whole spices.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r2', name: 'Jeera Rice', category: 'Rice', veg: true, badge: 'Vegetarian', desc: 'Light, aromatic cumin-tempered rice prepared fresh to order.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r3', name: 'Lemon Rice', category: 'Rice', veg: true, badge: 'Vegetarian', desc: 'Traditional South Indian tangy lemon rice with curry leaves and mustard tempering.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r4', name: 'Curd Rice', category: 'Rice', veg: true, badge: 'Vegetarian', desc: 'Cool, comforting creamy curd rice tempered with mustard, ginger, and curry leaves.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r5', name: 'Veg Fried Rice', category: 'Rice', veg: true, badge: 'Vegetarian', desc: 'Wok-tossed aromatic rice with crisp garden vegetables and spring onions.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r6', name: 'Paneer Fried Rice', category: 'Rice', veg: true, badge: 'House Special', desc: 'Stir-fried rice with golden paneer cubes, crunchy vegetables, and house sauces.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r7', name: 'Egg Fried Rice', category: 'Rice', veg: false, badge: 'Non-Vegetarian', desc: 'Fluffy eggs wok-tossed with seasoned long-grain rice and cracked pepper.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 'r8', name: 'Chicken Fried Rice', category: 'Rice', veg: false, badge: 'Non-Vegetarian', desc: 'Tender shredded chicken tossed with fragrant rice, garlic, and spring onions.', image: '/dish-paneer-fried-rice-card.jpg' },
 
-  // 3. Starters — full menu
-  {
-    id: 's1',
-    name: 'Chicken 65',
-    price: '\u20b9199',
-    category: 'Starters',
-    desc: 'Tender chicken pieces marinated in a blend of aromatic spices, ginger, garlic and herbs, deep fried to crispy perfection.',
-    badge: 'Crispy & Spicy',
-    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 's2',
-    name: 'Chicken 65 Boneless',
-    price: '\u20b9229',
-    category: 'Starters',
-    desc: 'Golden fried chicken bites bursting with spicy goodness, marinated in a house special blend of herbs and aromatic seasonings.',
-    badge: 'Boneless',
-    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 's3',
-    name: 'Chicken Lollipop',
-    price: '\u20b9199',
-    category: 'Starters',
-    desc: 'Tender chicken lollipops coated with the signature spicy marinade. Fried until crispy and finished with an aromatic flavour.',
-    badge: 'Crowd Pleaser',
-    image: '/dish-chicken-lollipop-card.jpg'
-  },
-  {
-    id: 's4',
-    name: 'Chicken Pallipalayam',
-    price: '\u20b9199',
-    category: 'Starters',
-    desc: 'Juicy chicken tossed in a traditional pallipalayam masala with roasted chillies and golden shallots.',
-    badge: 'South Indian',
-    image: '/dish-chicken-pallipalayam-new.jpg'
-  },
-  {
-    id: 's5',
-    name: 'Curry Leaf Chicken',
-    price: '\u20b9199',
-    category: 'Starters',
-    desc: 'Juicy chicken pan roasted with the rich blend of spices and freshly picked curry leaves, delivering an aromatic and flavourful experience.',
-    badge: 'Dry / Gravy',
-    image: '/dish-curry-leaf-chicken-new.jpg'
-  },
-  {
-    id: 's6',
-    name: 'Mutton Chukka',
-    price: '\u20b9250',
-    category: 'Starters',
-    desc: 'Tender mutton pieces slow roasted with freshly ground black pepper, shallots, curry leaves and aromatic spices for an authentic South Indian flavour.',
-    badge: 'Signature',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 's7',
-    name: 'Mutton Kola Urundai',
-    price: '\u20b9229',
-    category: 'Starters',
-    desc: 'A traditional South Indian delicacy made with spiced minced mutton, fresh curry leaves and aromatic seasonings, fried until golden.',
-    badge: 'Traditional',
-    image: '/dish-mutton-kola-urundai-new.jpg'
-  },
+  // 3. Starters
+  { id: 's1', name: 'Chicken 65', category: 'Starters', veg: false, badge: 'Non-Vegetarian', desc: 'Crispy golden deep-fried chicken tossed with curry leaves and classic Chennai spices.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 's2', name: 'Chicken Lollipop', category: 'Starters', veg: false, badge: 'Non-Vegetarian', desc: 'Crisp chicken drumettes glazed in our signature spiced starter marinade.', image: '/dish-chicken-lollipop-card.jpg' },
+  { id: 's3', name: 'Pepper Chicken Fry', category: 'Starters', veg: false, badge: 'Non-Vegetarian', desc: 'Pan-roasted chicken cooked with freshly cracked black pepper, shallots, and curry leaves.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 's4', name: 'Mutton Pepper Fry', category: 'Starters', veg: false, badge: 'Non-Vegetarian', desc: 'Slow-cooked tender mutton seared with roasted black pepper and aromatics.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 's5', name: 'Prawn 65', category: 'Starters', veg: false, badge: 'Non-Vegetarian', desc: 'Juicy prawns marinated in spiced coastal masala and fried until crisp.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 's6', name: 'Fish Fingers', category: 'Starters', veg: false, badge: 'Non-Vegetarian', desc: 'Tender seasoned fish strips crumb-fried golden brown and served hot.', image: '/dish-chicken-lollipop-card.jpg' },
+  { id: 's7', name: 'Gobi 65', category: 'Starters', veg: true, badge: 'Vegetarian', desc: 'Crisp cauliflower florets tossed in South Indian red chilli, ginger, and curry leaf spice.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 's8', name: 'Paneer 65', category: 'Starters', veg: true, badge: 'Vegetarian', desc: 'Golden spiced paneer cubes fried crisp with curry leaves and aromatic masala.', image: '/dish-paneer-fried-rice-card.jpg' },
+  { id: 's9', name: 'Mushroom Pepper Fry', category: 'Starters', veg: true, badge: 'Vegetarian', desc: 'Fresh mushrooms sautéed with crushed black pepper, shallots, and herbs.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 's10', name: 'Baby Corn Fry', category: 'Starters', veg: true, badge: 'Vegetarian', desc: 'Crunchy golden baby corn seasoned with house-ground spices and herbs.', image: '/dish-paneer-fried-rice-card.jpg' },
 
-  // 4. Gravy — full menu
-  {
-    id: 'g1',
-    name: 'Butter Chicken',
-    price: '\u20b9179',
-    category: 'Gravy',
-    desc: 'Tender chicken pieces simmered in a rich, creamy tomato sauce gravy, enriched with butter, fresh cream and a delicate blend of signature spices.',
-    badge: 'Rich & Creamy',
-    image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'g2',
-    name: 'Lahuri Chicken',
-    price: '\u20b9179',
-    category: 'Gravy',
-    desc: 'Succulent chicken simmered in a flavourful masala, infused with freshly ground spices with the touch of richness.',
-    badge: 'Spiced Masala',
-    image: 'https://images.unsplash.com/photo-1545247181-516773cae7be?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'g3',
-    name: 'Mutton Roagan Josh',
-    price: '\u20b9190',
-    category: 'Gravy',
-    desc: 'Juicy mutton chunks cooked to perfection in a vibrant red gravy infused with Kashmiri chillies.',
-    badge: 'Royal Gravy',
-    image: 'https://images.unsplash.com/photo-1545247181-516773cae7be?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'g4',
-    name: 'Mutton Kozhupu Kuzhambu',
-    price: '\u20b9190',
-    category: 'Gravy',
-    desc: 'Rich and flavourful traditional mutton curry simmered with tender mutton fat, aromatic hand-ground spices and curry leaves (Mutton Kozhupu Kuzhambu).',
-    badge: 'House Special',
-    image: '/dish-mutton-kozhupu-kuzhambu.jpg'
-  },
+  // 4. Grill & Tandoor
+  { id: 't1', name: 'Tandoori Chicken', category: 'Grill & Tandoor', veg: false, badge: 'Non-Vegetarian', desc: 'Yogurt-and-spice marinated chicken charcoal-roasted in the clay tandoor.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't2', name: 'BBQ Chicken', category: 'Grill & Tandoor', veg: false, badge: 'House Special', desc: 'Smoky flame-grilled chicken basted in rich house BBQ and herb marinade.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't3', name: 'Chicken Tikka', category: 'Grill & Tandoor', veg: false, badge: 'Non-Vegetarian', desc: 'Char-grilled boneless chicken skewers served with fresh mint chutney.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't4', name: 'Chicken Malai Tikka', category: 'Grill & Tandoor', veg: false, badge: 'Non-Vegetarian', desc: 'Creamy cashew-and-cardamom marinated chicken grilled soft in the tandoor.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't5', name: 'Mutton Seekh Kebab', category: 'Grill & Tandoor', veg: false, badge: 'Non-Vegetarian', desc: 'Spiced minced mutton skewers char-grilled over glowing embers.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't6', name: 'Fish Tikka', category: 'Grill & Tandoor', veg: false, badge: 'Non-Vegetarian', desc: 'Succulent fish pieces marinated in warm spices and tandoor-charred.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't7', name: 'Paneer Tikka', category: 'Grill & Tandoor', veg: true, badge: 'Vegetarian', desc: 'Smoky tandoor-grilled paneer cubes layered with bell peppers and onions.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't8', name: 'Mushroom Tikka', category: 'Grill & Tandoor', veg: true, badge: 'Vegetarian', desc: 'Button mushrooms marinated in spiced yogurt and roasted in the clay oven.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 't9', name: 'Veg Seekh Kebab', category: 'Grill & Tandoor', veg: true, badge: 'Vegetarian', desc: 'Herbed vegetable skewers char-grilled golden with roasted cumin and spices.', image: '/dish-bbq-chicken-card.jpg' },
 
-  // 5. Soup — full menu
-  {
-    id: 'sp1',
-    name: 'Chicken Soup',
-    price: '\u20b9139',
-    category: 'Soup',
-    desc: 'Delicately cooked chicken in a nourishing, spice-infused broth, finished with fresh herbs and a touch of pepper.',
-    badge: 'Nourishing',
-    image: 'https://images.unsplash.com/photo-1604152135912-04a022e23696?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'sp2',
-    name: 'Mutton Pepper Clear Soup',
-    price: '\u20b9149',
-    category: 'Soup',
-    desc: 'A clear mutton broth slow-simmered with tender mutton, freshly ground pepper and traditional spices.',
-    badge: 'Clear Broth',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'sp3',
-    name: 'Mutton Nalli Soup',
-    price: '\u20b9149',
-    category: 'Soup',
-    desc: 'The richness of mutton marrow meets the warmth of crushed pepper and aromatic spices in this traditional delicacy.',
-    badge: 'Bone Marrow',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80'
-  },
+  // 5. Chicken, Mutton & Seafood
+  { id: 'c1', name: 'Chettinad Chicken Curry', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Slow-simmered traditional Chettinad spice gravy with tender country chicken.', image: '/dish-curry-leaf-chicken-new.jpg' },
+  { id: 'c2', name: 'Pepper Chicken Masala', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Rich black pepper gravy crafted with hand-ground whole spices and shallots.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 'c3', name: 'Butter Chicken', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Velvety tomato-and-butter gravy simmered with succulent tandoori chicken.', image: '/dish-bbq-chicken-card.jpg' },
+  { id: 'c4', name: 'Kadai Chicken', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Wok-seared chicken with roasted coriander seeds, bell peppers, and onion masala.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 'c5', name: 'Chicken Kuzhambu', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Authentic Chennai home-style chicken curry ideal with parotta or steamed rice.', image: '/dish-curry-leaf-chicken-new.jpg' },
+  { id: 'c6', name: 'Chicken Chukka', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Dry-roasted semi-gravy chicken finished with curry leaves and crushed spices.', image: '/dish-chicken-pallipalayam-new.jpg' },
+  { id: 'm1', name: 'Mutton Chukka', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Fork-tender mutton pieces slow-roasted with shallots, fennel, and black pepper.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'm2', name: 'Mutton Pepper Masala', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Bold Tellicherry pepper masala simmered slowly with succulent mutton.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'm3', name: 'Mutton Kuzhambu', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Rich, aromatic home-style mutton kuzhambu slow-cooked with country spices.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'm4', name: 'Mutton Chops Masala', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Juicy mutton chops braised in a deeply spiced onion-tomato reduction.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'm5', name: 'Mutton Kola Urundai', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Traditional spiced minced mutton meatballs fried golden and crisp.', image: '/dish-mutton-kola-urundai-new.jpg' },
+  { id: 'm6', name: 'Mutton Keema Masala', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Finely minced mutton slow-simmered with green peas and warm spices.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'sf1', name: 'Meen Kuzhambu', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Seafood', desc: 'Tangy, aromatic Tamil-style tamarind fish curry simmered in clay-pot fashion.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'sf2', name: 'Chettinad Fish Curry', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Seafood', desc: 'Fresh coastal fish cooked with stone-ground Chettinad spices and curry leaves.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'sf3', name: 'Fish Fry', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Seafood', desc: 'Tawa-seared fish fillets marinated in chilli, turmeric, ginger, and garlic.', image: '/dish-chicken-pallipalayam-new.jpg' },
+  { id: 'sf4', name: 'Pepper Prawn Fry', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Seafood', desc: 'Fresh prawns wok-seared with cracked pepper, garlic, and crisp curry leaves.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 'sf5', name: 'Prawn Thokku', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Seafood', desc: 'Slow-cooked onion-tomato prawn semi-gravy bursting with coastal spice.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'sf6', name: 'Crab Masala', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Seafood', desc: 'Succulent crab simmered in bold pepper, fennel, and South Indian masala.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
 
-  // 6. Breads — full menu
-  {
-    id: 'br1',
-    name: 'Naan',
-    price: '\u20b949',
-    category: 'Breads',
-    desc: 'Freshly prepared naan, tandoor-baked with a beautiful golden texture and a signature smoky aroma.',
-    badge: 'Tandoor Fresh',
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'br2',
-    name: 'Butter Naan',
-    price: '\u20b959',
-    category: 'Breads',
-    desc: 'Fresh from the tandoor, this fluffy naan with melted butter for a rich indulgence.',
-    badge: 'Buttery',
-    image: '/dish-butter-naan-card.jpg'
-  },
-  {
-    id: 'br3',
-    name: 'Garlic Naan',
-    price: '\u20b949',
-    category: 'Breads',
-    desc: 'Freshly baked naan layered with fragrant garlic and herbs, delivering a beautiful blend of smoky aroma and savoury flavour.',
-    badge: 'Aromatic',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'br4',
-    name: 'Roti',
-    price: '\u20b959',
-    category: 'Breads',
-    desc: 'Simple and freshly made, this classic Indian flatbread brings the comforting taste of tradition.',
-    badge: 'Classic',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'br5',
-    name: 'Tandoori Roti',
-    price: '\u20b959',
-    category: 'Breads',
-    desc: 'Rolled from wholesome wheat and flame-baked in the tandoor, bringing authentic rustic flavours to every bite.',
-    badge: 'Flame Baked',
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'br6',
-    name: 'Chappathi',
-    price: '\u20b939',
-    category: 'Breads',
-    desc: 'Freshly kneaded whole-wheat dough, rolled into thin rounds and cooked on a hot griddle until soft, light and perfectly done.',
-    badge: 'Wholesome',
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80'
-  },
+  // 6. Main Course
+  { id: 'mc1', name: 'Paneer Butter Masala', category: 'Main Course', veg: true, badge: 'Vegetarian', desc: 'Soft cottage cheese cubes in a rich, mildly spiced tomato-butter cream gravy.', image: '/dish-butter-naan-card.jpg' },
+  { id: 'mc2', name: 'Kadai Paneer', category: 'Main Course', veg: true, badge: 'Vegetarian', desc: 'Paneer, crunchy bell peppers, and onions tossed in freshly pounded kadai masala.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 'mc3', name: 'Veg Kurma', category: 'Main Course', veg: true, badge: 'Vegetarian', desc: 'Fresh seasonal vegetables simmered in an aromatic coconut-cashew home gravy.', image: '/dish-parotta-card.jpg' },
+  { id: 'mc4', name: 'Mushroom Masala', category: 'Main Course', veg: true, badge: 'Vegetarian', desc: 'Tender mushrooms cooked in a rich, savoury onion-tomato masala.', image: '/dish-pepper-chicken-card.jpg' },
+  { id: 'mc5', name: 'Dal Tadka', category: 'Main Course', veg: true, badge: 'Vegetarian', desc: 'Creamy yellow lentils finished with sizzling ghee, cumin, garlic, and red chilli.', image: '/dish-butter-naan-card.jpg' },
+  { id: 'mc6', name: 'Chana Masala', category: 'Main Course', veg: true, badge: 'Vegetarian', desc: 'Slow-simmered chickpeas cooked in tangy spices and roasted coriander.', image: '/dish-parotta-card.jpg' },
+  { id: 'mc7', name: 'Egg Curry', category: 'Main Course', veg: false, badge: 'Non-Vegetarian', desc: 'Boiled eggs simmered in a comforting home-style spiced onion-tomato gravy.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'mc8', name: 'Chettinad Egg Masala', category: 'Main Course', veg: false, badge: 'Non-Vegetarian', desc: 'Rich black pepper and roasted Chettinad spice gravy with farm-fresh eggs.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
+  { id: 'mc9', name: 'Veg Meals', category: 'Main Course', veg: true, badge: 'Full Platter', desc: 'Wholesome traditional Chennai home-style vegetarian meals platter.', image: '/dish-parotta-card.jpg' },
+  { id: 'mc10', name: 'Non-Veg Meals', category: 'Main Course', veg: false, badge: 'Full Platter', desc: 'Complete traditional South Indian non-veg feast served with gravies and sides.', image: '/dish-mutton-biryani-card.jpg' },
 
-  // 7. Chinese — full menu
-  {
-    id: 'ch1',
-    name: 'Veg Fried Rice',
-    price: '\u20b9159',
-    category: 'Chinese',
-    desc: 'Fragrant basmati rice wok-tossed with fresh vegetables, spring onions, garlic and aromatic seasonings for a perfectly balanced flavour.',
-    badge: 'Veg',
-    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch2',
-    name: 'Schezwan Veg Fried Rice',
-    price: '\u20b9169',
-    category: 'Chinese',
-    desc: 'Long-grain rice tossed with colourful vegetables, chilli-infused Schezwan sauce and aromatic spices for a deliciously spicy finish.',
-    badge: 'Spicy Veg',
-    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch3',
-    name: 'Veg Noodles',
-    price: '\u20b9159',
-    category: 'Chinese',
-    desc: 'Springy noodles combined with freshly sliced vegetables, green onions and a blend of savoury sauces for a flavourful finish.',
-    badge: 'Veg',
-    image: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch4',
-    name: 'Egg Fried Rice',
-    price: '\u20b9179',
-    category: 'Chinese',
-    desc: 'Freshly prepared rice tossed with fluffy eggs, spring onions, crushed pepper and aromatic garlic for a deliciously balanced taste.',
-    badge: 'Classic',
-    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch5',
-    name: 'Schezwan Egg Fried Rice',
-    price: '\u20b9189',
-    category: 'Chinese',
-    desc: 'Long-grain rice infused with spicy Schezwan flavours, tossed with fluffy eggs, spring onions and fresh vegetables for a bold taste.',
-    badge: 'Spicy',
-    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch6',
-    name: 'Chicken Fried Rice',
-    price: '\u20b9189',
-    category: 'Chinese',
-    desc: 'Tender chicken and perfectly cooked rice come together with crunchy vegetables, spring onions and signature sauces.',
-    badge: 'Wok Tossed',
-    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch7',
-    name: 'Schezwan Chicken Fried Rice',
-    price: '\u20b9199',
-    category: 'Chinese',
-    desc: 'Long-grain rice tossed with flavourful chicken, fresh spring onions, crushed garlic and spicy Schezwan sauce for an Indo-Chinese taste.',
-    badge: 'Spicy Wok',
-    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch8',
-    name: 'Chicken Noodles',
-    price: '\u20b9189',
-    category: 'Chinese',
-    desc: 'Springy noodles wok-tossed with tender chicken, fresh spring onions and a blend of savoury Indo-Chinese sauces.',
-    badge: 'Wok Tossed',
-    image: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'ch9',
-    name: 'Schezwan Chicken Noodles',
-    price: '\u20b9199',
-    category: 'Chinese',
-    desc: 'Springy noodles tossed with spicy Schezwan sauce, tender chicken, fresh vegetables and spring onions for a fiery Indo-Chinese experience.',
-    badge: 'Spicy Wok',
-    image: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?auto=format&fit=crop&w=700&q=80'
-  },
+  // 7. Breads
+  { id: 'br1', name: 'Chapati', category: 'Breads', veg: true, badge: 'Vegetarian', desc: 'Soft, wholesome whole-wheat flatbreads cooked fresh on a hot tawa.', image: '/dish-butter-naan-card.jpg' },
+  { id: 'br2', name: 'Parotta', category: 'Breads', veg: true, badge: 'South Indian Classic', desc: 'Flaky, golden layered Madurai-style parotta served hot with salna.', image: '/dish-parotta-card.jpg' },
+  { id: 'br3', name: 'Veechu Parotta', category: 'Breads', veg: true, badge: 'Vegetarian', desc: 'Paper-thin hand-spun layered parotta folded crisp on the griddle.', image: '/dish-parotta-card.jpg' },
+  { id: 'br4', name: 'Kothu Parotta', category: 'Breads', veg: false, badge: 'Non-Vegetarian', desc: 'Minced parotta rhythmically chopped on iron tawa with egg, spices, and salna.', image: '/dish-parotta-card.jpg' },
+  { id: 'br5', name: 'Butter Naan', category: 'Breads', veg: true, badge: 'Tandoor Fresh', desc: 'Fluffy clay-oven baked naan brushed generously with melted butter and coriander.', image: '/dish-butter-naan-card.jpg' },
+  { id: 'br6', name: 'Garlic Naan', category: 'Breads', veg: true, badge: 'Tandoor Fresh', desc: 'Charred tandoori naan topped with roasted garlic and fresh herbs.', image: '/dish-butter-naan-card.jpg' },
+  { id: 'br7', name: 'Tandoori Roti', category: 'Breads', veg: true, badge: 'Tandoor Fresh', desc: 'Rustic whole-wheat roti baked crisp against clay tandoor walls.', image: '/dish-butter-naan-card.jpg' },
 
-  // 8. Juice — full menu
-  {
-    id: 'jc1',
-    name: 'Lime Mint Soda',
-    price: '\u20b979',
-    category: 'Juice',
-    desc: 'Fresh lime juice blended with crushed mint leaves, chilled soda and a touch of sweetness for a refreshing citrus burst.',
-    badge: 'Refreshing',
-    image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'jc2',
-    name: 'Blue Mojito',
-    price: '\u20b989',
-    category: 'Juice',
-    desc: 'Fresh mint and lime infused with sweet blue syrup and sparkling soda, creating a vibrant drink with a crisp citrus finish.',
-    badge: 'Vibrant',
-    image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id: 'jc3',
-    name: 'Green Mint Mojito',
-    price: '\u20b989',
-    category: 'Juice',
-    desc: 'Freshly crushed mint and lime infused with a hint of sweetness, topped with chilled soda for a refreshing finish.',
-    badge: 'Fresh Fizz',
-    image: '/dish-green-mint-mojito-new.jpg'
-  },
-  {
-    id: 'jc4',
-    name: 'Sunset',
-    price: '\u20b999',
-    category: 'Juice',
-    desc: 'Sweet, tangy and beautifully layered, this vibrant cooler brings together fruity flavours and refreshing citrus notes.',
-    badge: 'Signature',
-    image: '/dish-sunset-new.jpg'
-  }
+  // 8. Desserts & Drinks
+  { id: 'dd1', name: 'Gulab Jamun', category: 'Desserts & Drinks', veg: true, badge: 'Dessert', desc: 'Warm melt-in-mouth khoya dumplings soaked in fragrant cardamom-rose syrup.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd2', name: 'Semiya Payasam', category: 'Desserts & Drinks', veg: true, badge: 'Dessert', desc: 'Traditional South Indian vermicelli kheer simmered in milk, ghee cashews, and cardamom.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd3', name: 'Rava Kesari', category: 'Desserts & Drinks', veg: true, badge: 'Dessert', desc: 'Classic golden semolina sweet rich with pure ghee, saffron, and cashews.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd4', name: 'Ice Cream', category: 'Desserts & Drinks', veg: true, badge: 'Dessert', desc: 'Chilled scoops to sweeten your finish after a hearty Chennai feast.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd5', name: 'Filter Coffee', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Authentic brass davara-tumbler Madras degree filter coffee brewed strong and frothy.', image: '/dish-green-mint-mojito-new.jpg' },
+  { id: 'dd6', name: 'Masala Tea', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Freshly brewed aromatic spiced chai infused with ginger and green cardamom.', image: '/dish-green-mint-mojito-new.jpg' },
+  { id: 'dd7', name: 'Jigarthanda', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Madurai’s famous chilled dessert drink with almond gum, nannari, and thickened milk.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd8', name: 'Rose Milk', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Chilled creamy milk delicately perfumed with traditional rose essence.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd9', name: 'Fresh Lime Soda', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Crisp sparkling lemon refresher served sweet, salted, or mixed.', image: '/dish-green-mint-mojito-new.jpg' },
+  { id: 'dd10', name: 'Spiced Buttermilk', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Cooling churned neermor tempered with ginger, green chilli, and curry leaves.', image: '/dish-green-mint-mojito-new.jpg' },
+  { id: 'dd11', name: 'Fresh Juices', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Freshly pressed seasonal fruit juices prepared chilled to order.', image: '/dish-sunset-new.jpg' },
+  { id: 'dd12', name: 'Soft Drinks', category: 'Desserts & Drinks', veg: true, badge: 'Beverage', desc: 'Assorted chilled aerated beverages.', image: '/dish-green-mint-mojito-new.jpg' },
 ]
 
 function StatCounter({ end, label, prefix = '', suffix = '' }) {
@@ -553,7 +280,7 @@ function PressMarquee() {
 }
 
 function MenuShowcase({ items = SIGNATURE_DISHES, onReserve }) {
-  const categories = ['Biryani', 'Tandoori', 'Starters', 'Gravy', 'Soup', 'Breads', 'Chinese', 'Juice']
+  const categories = MENU_CATEGORIES
   const [activeCat, setActiveCat] = useState('Biryani')
   const [hoveredDish, setHoveredDish] = useState(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
@@ -614,12 +341,13 @@ function MenuShowcase({ items = SIGNATURE_DISHES, onReserve }) {
           >
             <div className="dish-row-info">
               <div className="dish-row-title-row">
+                <span className={`diet-mark ${dish.veg ? 'veg' : 'non-veg'}`} title={dish.veg ? 'Vegetarian' : 'Non-Vegetarian'} aria-label={dish.veg ? 'Vegetarian' : 'Non-Vegetarian'}><i /></span>
                 <h4 className="dish-row-name">{dish.name}</h4>
                 {dish.badge && <span className="dish-badge">{dish.badge}</span>}
               </div>
               <p className="dish-desc">{dish.desc}</p>
             </div>
-            <span className="dish-price">{dish.price}</span>
+            <span className="dish-price">{dish.veg ? 'Veg' : 'Non-Veg'}</span>
           </div>
         ))}
       </div>
@@ -635,7 +363,7 @@ function MenuShowcase({ items = SIGNATURE_DISHES, onReserve }) {
           <img src={hoveredDish.image} alt={hoveredDish.name} />
           <div className="cursor-dish-caption">
             <strong>{hoveredDish.name}</strong>
-            <span>{hoveredDish.price} · {hoveredDish.badge}</span>
+            <span>{hoveredDish.veg ? 'Veg' : 'Non-Veg'} · {hoveredDish.badge}</span>
           </div>
         </div>
       )}
@@ -1004,7 +732,7 @@ function AdminPage({
               </div>
               <div className="admin-stat-card">
                 <span>WhatsApp Contact</span>
-                <strong style={{ fontSize: '18px', marginTop: '10px' }}>+{phone.replace(/\D/g, '') || '919566577729'}</strong>
+                <strong style={{ fontSize: '18px', marginTop: '10px' }}>+{phone.replace(/\D/g, '') || CONTACT_PHONE_RAW}</strong>
               </div>
             </div>
 
@@ -1203,7 +931,7 @@ function AdminPage({
                       style={{ color: '#fff', borderColor: '#ffffff26' }}
                       value={phone}
                       onChange={e => setPhone(e.target.value)}
-                      placeholder="919566577729"
+                      placeholder={CONTACT_PHONE_RAW}
                     />
                   </label>
                   <button className="gold-button" style={{ marginTop: '12px' }}>Save number <Check size={15} /></button>
@@ -1222,7 +950,7 @@ function App() {
   const [lightboxList, setLightboxList] = useState(initialGallery)
 
   const [heroMedia, setHeroMedia] = useState([])
-  const [phone, setPhone] = useState(import.meta.env.VITE_WHATSAPP_PHONE || '919566577729')
+  const [phone, setPhone] = useState(import.meta.env.VITE_WHATSAPP_PHONE || CONTACT_PHONE_RAW)
   const [menuOpen, setMenuOpen] = useState(false)
   const [route, go] = useRoute()
   const page = route === 'admin' ? 'home' : route
@@ -1402,22 +1130,22 @@ function App() {
   const heroSection = (
       <div className="hero-track" id="hero-track"><section className="hero" id="home">
         {currentMedia?.media_type === 'video' ? <video className="hero-image hero-video" src={heroUrl} autoPlay muted loop playsInline aria-label={currentMedia.title}/> : currentMedia ? <div className="hero-image" style={{ backgroundImage: `url("${heroUrl}")` }}></div> : <HeroSequence onStage={setHeroStage}/>}<div className="hero-vignette"></div><div className="hero-grain"></div>
-        <div className="hero-content" key={heroStage}><span className="eyebrow"><span></span> MADE SLOW. SHARED GENEROUSLY.</span><h1 className="mask-headline"><span className="mask-line"><span className="mask-inner">{currentCopy.title}</span></span></h1><p>{currentCopy.text}</p><button className="gold-button" onClick={() => jumpTo('reserve')}>Reserve a table<ArrowRight size={17}/></button></div>
-        <div className="hero-caption"><span>THE ART OF DUM</span></div>
+        <div className="hero-content" key={heroStage}><span className="eyebrow"><span></span> AUTHENTIC VEG &amp; NON-VEG · SEERAGA SAMBA &amp; BASMATI</span><h1 className="mask-headline"><span className="mask-line"><span className="mask-inner">{currentCopy.title}</span></span></h1><p>{currentCopy.text}</p><button className="gold-button" onClick={() => jumpTo('reserve')}>Reserve a table<ArrowRight size={17}/></button></div>
+        <div className="hero-caption"><span>AUTHENTIC HOME-STYLE FOOD OF CHENNAI</span></div>
         <button className="scroll-hint" onClick={() => jumpTo('story')}>SCROLL TO SAVOR <ArrowDown size={14}/></button>
-        <div className="hero-note"><span className="note-line"></span><span>Cooked with patience,<br/>served with heart.</span></div>
+        <div className="hero-note"><span className="note-line"></span><span>Veg &amp; Non-Veg,<br/>Seeraga Samba &amp; Basmati.</span></div>
       </section></div>
   )
   const visitSection = (
       <section className="visit-section" id="visit">
         <div className="visit-copy reveal">
-          <span className="eyebrow dark"><span></span> COME FIND YOUR CORNER</span>
-          <h2>There’s always<br/><em>room at our table.</em></h2>
-          <p>Bring your appetite, bring your people. Hand-roasted country spices, authentic woodfire dum biryanis, and warm South Indian hospitality await you in Ambattur.</p>
+          <span className="eyebrow dark"><span></span> FIND US</span>
+          <h2>Near Ambattur<br/><em>Industrial Estate.</em></h2>
+          <p>Near the Ambattur Industrial Estate Bus Stand, surrounded by IT companies and factories, so a proper home-style meal, Veg or Non-Veg, is never far from your desk.</p>
           <div className="visit-details">
             <span><MapPin size={17}/><span>Ambattur, Chennai<br/><small>{ADDRESS}</small></span></span>
             <span><Clock3 size={17}/><span>Opening Hours<br/><small>Mon – Sun: 11:30 AM – 11:00 PM</small></span></span>
-            <span><Phone size={17}/><span>Call us<br/><small><a href="tel:+919894464472">98944 64472</a> · <a href="tel:+919047470444">90474 70444</a></small></span></span>
+            <span><Phone size={17}/><span>Call us<br/><small><a href={`tel:+${CONTACT_PHONE_RAW}`}>{CONTACT_PHONE}</a> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></small></span></span>
           </div>
           <button className="text-link" onClick={() => window.open(MAP_LINK, '_blank', 'noopener')}>
             Open in Google Maps <ArrowUpRight size={16}/>
@@ -1447,27 +1175,27 @@ function App() {
   )
   const marqueeSection = <PressMarquee />
   const introSection = (
-      <section className="intro-section" id="story"><div className="intro-copy reveal"><h2>Good food brings<br/><em>us together.</em></h2><div className="intro-text"><p>At The Chennai Kitchenn, we believe the best meals are never rushed. They begin with familiar spices, the slow perfume of a pot on dum, and the people you love gathered around the table.</p><p>Rooted in the flavours of South India and made for sharing, every plate carries a little warmth from our kitchen to yours.</p><button className="text-link" onClick={() => jumpTo('menu')}>Explore our signature menu <ArrowRight size={16}/></button></div></div>
+      <section className="intro-section" id="story"><div className="intro-copy reveal"><h2>Real, traditional<br/><em>home-style food.</em></h2><div className="intro-text"><p>The Chennai Kitchenn began with a simple thought: authentic, traditional home-style food has become hard to find in Chennai. We are a brand-new restaurant, not a franchise, built around that one idea.</p><p>Our menu serves both Veg and Non-Veg dishes, with biryani and rice in both Seeraga Samba and Basmati. Our chefs are traditional cooks we have hired from various regions.</p><button className="text-link" onClick={() => jumpTo('menu')}>Explore our menu <ArrowRight size={16}/></button></div></div>
         <div className="branch-hallmarks-grid reveal">
           <div className="hallmark-card">
-            <div className="hallmark-icon-wrap"><ChefHat size={22}/></div>
-            <strong>Authentic Woodfire Dum</strong>
-            <p>Sealed in heavy handis, slow-cooked on gentle charcoal embers for unmatched fragrance.</p>
+            <div className="hallmark-icon-wrap"><MapPin size={22}/></div>
+            <strong>8–9 IT Companies &amp; Factories</strong>
+            <p>Conveniently located near the Ambattur Industrial Estate Bus Stand, surrounded by 8–9 IT companies and factories.</p>
           </div>
           <div className="hallmark-card">
             <div className="hallmark-icon-wrap"><Award size={22}/></div>
-            <strong>Our Flagship Kitchen</strong>
-            <p>Our inaugural dining destination in Ambattur, bringing authentic South Indian feasts.</p>
+            <strong>Within 3 KM — Veg &amp; Non-Veg</strong>
+            <p>No other restaurant within 3 km serves both authentic home-style Vegetarian and Non-Vegetarian feasts.</p>
           </div>
           <div className="hallmark-card">
             <div className="hallmark-icon-wrap"><Sparkles size={22}/></div>
-            <strong>Pure Grains & Spices</strong>
-            <p>Aromatic Seeraga Samba & aged Basmati with hand-ground country spices.</p>
+            <strong>2 Rice Varieties</strong>
+            <p>Choose your biryani and rice in both aromatic Seeraga Samba and long-grain Basmati.</p>
           </div>
           <div className="hallmark-card">
-            <div className="hallmark-icon-wrap"><Utensils size={22}/></div>
-            <strong>Made Fresh Daily</strong>
-            <p>Spices roasted and marinades prepared each morning with zero artificial colors.</p>
+            <div className="hallmark-icon-wrap"><ChefHat size={22}/></div>
+            <strong>Traditional Cooks</strong>
+            <p>A brand-new restaurant, not a franchise — crafted daily by traditional chefs hired from various regions.</p>
           </div>
         </div>
         {page === 'about' && (
@@ -1477,19 +1205,19 @@ function App() {
             </div>
             <div className="story-chapters-list">
               <article className="story-chapter-card">
-                <span className="story-chapter-num">CHAPTER 01</span>
-                <h3>The Morning Roast</h3>
-                <p>Whole star anise, stone flower, cinnamon barks, and green cardamom are hand-roasted and ground at dawn to create our signature masala base.</p>
+                <span className="story-chapter-num">OUR STORY</span>
+                <h3>Built Around One Idea</h3>
+                <p>Real, traditional home-style food is hard to find in Chennai. We set out to change that with a brand-new independent restaurant — never a franchise.</p>
               </article>
               <article className="story-chapter-card">
-                <span className="story-chapter-num">CHAPTER 02</span>
-                <h3>The Clay Dum Seal</h3>
-                <p>Fragrant seeraga samba rice and marinated tender meat are layered in heavy copper handis, sealed with fresh wheat dough, and simmered on gentle charcoal embers.</p>
+                <span className="story-chapter-num">BOTH VEG &amp; NON-VEG</span>
+                <h3>Seeraga Samba &amp; Basmati</h3>
+                <p>From Veg Dum Biryani, Paneer &amp; Mushroom specials, and Veg Meals to Mutton Dum Biryani, Seafood, and Tandoor Grills — every biryani is crafted in both rice varieties.</p>
               </article>
               <article className="story-chapter-card">
-                <span className="story-chapter-num">CHAPTER 03</span>
-                <h3>The Shared Feast</h3>
-                <p>Every handi is broken open right before serving, sending a cloud of fragrant spice steam across the room, poured onto clean banana leaves for family and friends.</p>
+                <span className="story-chapter-num">FIND US IN AMBATTUR</span>
+                <h3>Traditional Regional Chefs</h3>
+                <p>Our chefs are traditional cooks hired from various regions, cooking daily near the Ambattur Industrial Estate Bus Stand so a wholesome meal is never far from your desk.</p>
               </article>
             </div>
           </div>
@@ -1501,14 +1229,18 @@ function App() {
         <div className="menu-section-header reveal">
           <div className="menu-header-flex">
             <div>
-              <h2>Signature Dishes &<br/><em>House Specials.</em></h2>
-              <p>Crafted with slow patience, hand-ground country spices, and pure golden ghee. Explore our signature creations from each category.</p>
+              <h2>Signature Dishes &amp;<br/><em>House Specials.</em></h2>
+              <p>Veg &amp; Non-Veg · Biryani and rice in both Seeraga Samba &amp; Basmati. Explore starters, tandoor grills, South Indian curries, coastal seafood, breads, desserts, and drinks.</p>
             </div>
             <button className="menu-card-btn" onClick={() => setMenuCardOpen(true)} aria-label="Open The Chennai Kitchenn Brochure">
               <FileText size={15}/>
               <span>View Brochure</span>
               <ArrowUpRight size={14}/>
             </button>
+          </div>
+          <div className="diet-legend">
+            <span><span className="diet-mark veg"><i /></span> Vegetarian</span>
+            <span><span className="diet-mark non-veg"><i /></span> Non-Vegetarian</span>
           </div>
         </div>
         <HorizontalSpecials gallery={gallery} onSelect={idx => { setLightboxList(gallery); setLightbox(idx) }} />
@@ -1564,29 +1296,36 @@ function App() {
     <section className="reviews-section" id="reviews">
       <div className="section-heading reveal">
         <div>
-          <span className="eyebrow dark"><span></span> WORDS FROM OUR GUESTS</span>
+          <span className="eyebrow dark"><span></span> GOOGLE REVIEWS</span>
           <h2>Loved by those<br/><em>who pulled up a chair.</em></h2>
         </div>
-        <p>Real stories, generous plates, and the kind of feedback that keeps our kitchen firing each morning.</p>
+        <div className="reviews-heading-right">
+          <p>Real stories, generous plates, and genuine feedback from our guests in Ambattur, Chennai.</p>
+          <a className="text-link" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer">
+            See all Google Reviews <ArrowUpRight size={15}/>
+          </a>
+        </div>
       </div>
-      <div className="reviews-grid">
-        {reviews.map((r, i) => (
-          <article className="review-card reveal" style={{ '--d': `${i * 90}ms` }} key={r.id}>
-            <div className="review-stars" aria-label={`${r.rating} out of 5 stars`}>
-              {Array.from({ length: r.rating }).map((_, s) => (
-                <Star key={s} size={15} fill="currentColor" stroke="none" />
-              ))}
-            </div>
-            <p className="review-comment">“{r.comment}”</p>
-            <div className="review-meta">
-              <div className="review-author">
-                <strong>{r.name}</strong>
-                <span>{r.location} · <small>{r.date}</small></span>
+      <div className="reviews-marquee-wrap" aria-label="Sliding customer reviews">
+        <div className="reviews-marquee-track">
+          {[...reviews, ...reviews].map((r, i) => (
+            <article className="review-card review-marquee-card" key={`${r.id}-${i}`}>
+              <div className="review-stars" aria-label={`${r.rating} out of 5 stars`}>
+                {Array.from({ length: r.rating }).map((_, s) => (
+                  <Star key={s} size={15} fill="currentColor" stroke="none" />
+                ))}
               </div>
-              <span className="review-dish">{r.dish}</span>
-            </div>
-          </article>
-        ))}
+              <p className="review-comment">“{r.comment}”</p>
+              <div className="review-meta">
+                <div className="review-author">
+                  <strong>{r.name}</strong>
+                  <span>{r.location} · <small>{r.date}</small></span>
+                </div>
+                <span className="review-dish">{r.dish}</span>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -1642,7 +1381,12 @@ function App() {
 
               <div className="form-row">
                 <label>Date
-                  <input type="date" name="date" value={form.date} onChange={updateForm} min={new Date().toISOString().slice(0, 10)} required/>
+                  <select name="date" value={form.date} onChange={updateForm} required>
+                    <option value="" disabled>Select reservation date</option>
+                    {DATE_OPTIONS.map(d => (
+                      <option key={d.value} value={d.value}>{d.label}</option>
+                    ))}
+                  </select>
                 </label>
               </div>
 
@@ -1746,17 +1490,18 @@ function App() {
             <img className="footer-logo-img" src="/logo.jpg" alt="The Chennai Kitchenn — Authentic non-veg cuisine"/>
             <span className="footer-brand-name">The Chennai Kitchenn</span>
           </a>
-          <p className="footer-tagline">Familiar flavours.<br/>A seat saved for you.</p>
+          <p className="footer-tagline">Authentic home-style food of Chennai.<br/>Veg &amp; Non-Veg · Seeraga Samba &amp; Basmati.</p>
         </div>
         <div className="footer-info-col">
           <span className="footer-col-title">Visit Us</span>
-          <p className="footer-address-text">35X9+VX5, Sai Nagar, Ambattur Industrial Estate,<br/>MTH Road (Near Bus Stand), Chennai, Tamil Nadu 600058</p>
+          <p className="footer-address-text">Near Ambattur Industrial Estate Bus Stand,<br/>Sai Nagar, MTH Road, Chennai 600058</p>
         </div>
         <div className="footer-links-col">
           <span className="footer-col-title">Connect</span>
           <div className="footer-links">
             <a href={whatsappUrl()} target="_blank" rel="noreferrer">WhatsApp us <ArrowUpRight size={14}/></a>
-            <a href="tel:+919894464472">Call 98944 64472</a>
+            <a href={`tel:+${CONTACT_PHONE_RAW}`}>Call {CONTACT_PHONE}</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
           <div className="footer-social-icons">
             <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={20}/></a>
