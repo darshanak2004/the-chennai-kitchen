@@ -4,12 +4,12 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, C
 import './style.css'
 
 const initialGallery = [
-  { id: 'g1', title: 'BBQ Chicken', image_url: '/dish-bbq-chicken-card.jpg', category: 'Grill & Tandoor' },
-  { id: 'g2', title: 'Pepper Chicken', image_url: '/dish-pepper-chicken-card.jpg', category: 'Signature Starter' },
+  { id: 'g1', title: 'Tandoori', image_url: '/dish-bbq-chicken-card.jpg', category: 'Grill & Tandoor' },
+  { id: 'g2', title: 'Chilli Chicken', image_url: '/dish-pepper-chicken-card.jpg', category: 'Signature Starter' },
   { id: 'g3', title: 'Butter Naan', image_url: '/dish-butter-naan-card.jpg', category: 'Tandoor Breads' },
   { id: 'g4', title: 'Parotta', image_url: '/dish-parotta-card.jpg', category: 'South Indian Classic' },
-  { id: 'g5', title: 'Paneer Fried Rice', image_url: '/dish-paneer-fried-rice-card.jpg', category: 'Wok & Rice' },
-  { id: 'g6', title: 'Mutton Biryani', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
+  { id: 'g5', title: 'Chicken Fried Rice', image_url: '/dish-paneer-fried-rice-card.jpg', category: 'Wok & Rice' },
+  { id: 'g6', title: 'Mutton biryani & koluppu kulambu', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
   { id: 'g7', title: 'Chicken Lollipop', image_url: '/dish-chicken-lollipop-card.jpg', category: 'Crispy Starter' },
 ]
 const BEHIND_THE_FLAMES_ITEMS = [

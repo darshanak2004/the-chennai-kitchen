@@ -104,12 +104,12 @@ function getContent() {
 }
 const bust = () => { cache = { at: 0, data: cache.data, inflight: null } }
 const defaultGallery = [
-  ['BBQ Chicken', '/dish-bbq-chicken-card.jpg', 'Grill & Tandoor'],
-  ['Pepper Chicken', '/dish-pepper-chicken-card.jpg', 'Signature Starter'],
+  ['Tandoori', '/dish-bbq-chicken-card.jpg', 'Grill & Tandoor'],
+  ['Chilli Chicken', '/dish-pepper-chicken-card.jpg', 'Signature Starter'],
   ['Butter Naan', '/dish-butter-naan-card.jpg', 'Tandoor Breads'],
   ['Parotta', '/dish-parotta-card.jpg', 'South Indian Classic'],
-  ['Paneer Fried Rice', '/dish-paneer-fried-rice-card.jpg', 'Wok & Rice'],
-  ['Mutton Biryani', '/dish-mutton-biryani-card.jpg', 'Signature Dum Biryani'],
+  ['Chicken Fried Rice', '/dish-paneer-fried-rice-card.jpg', 'Wok & Rice'],
+  ['Mutton biryani & koluppu kulambu', '/dish-mutton-biryani-card.jpg', 'Signature Dum Biryani'],
   ['Chicken Lollipop', '/dish-chicken-lollipop-card.jpg', 'Crispy Starter'],
 ]
 // First run only: put the starter gallery into the database so the admin can edit or delete every photo.
