@@ -509,13 +509,32 @@ function HeroSequence({ onStage }) {
 function OpeningFeature() {
   const [playing, setPlaying] = useState(false)
   const videoRef = useRef(null)
+  const bgVideoRef = useRef(null)
 
   useEffect(() => {
     if (playing && videoRef.current) {
       videoRef.current.muted = false
       videoRef.current.play().catch(() => {})
+      bgVideoRef.current?.play().catch(() => {})
     }
   }, [playing])
+
+  const syncPlay = () => {
+    bgVideoRef.current?.play().catch(() => {})
+  }
+  const syncPause = () => {
+    bgVideoRef.current?.pause()
+  }
+  const syncTime = () => {
+    if (bgVideoRef.current && videoRef.current) {
+      bgVideoRef.current.currentTime = videoRef.current.currentTime
+    }
+  }
+  const syncRate = () => {
+    if (bgVideoRef.current && videoRef.current) {
+      bgVideoRef.current.playbackRate = videoRef.current.playbackRate
+    }
+  }
 
   return (
     <section className="opening-section" id="opening">
@@ -537,18 +556,43 @@ function OpeningFeature() {
         <div className="opening-media-col reveal">
           <div className="opening-video-frame">
             {playing ? (
-              <video
-                ref={videoRef}
-                className="opening-video-player"
-                src="/opening-celebration.mp4"
-                poster="/opening-celebration-poster.jpg"
-                controls
-                autoPlay
-                playsInline
-                aria-label="The Chennai Kitchenn opening ceremony video"
-              />
+              <div className="opening-video-stage">
+                <video
+                  ref={bgVideoRef}
+                  className="opening-bg-blur"
+                  src="/opening-celebration.mp4"
+                  poster="/opening-celebration-poster.jpg"
+                  muted
+                  loop
+                  playsInline
+                  aria-hidden="true"
+                />
+                <div className="opening-bg-tint" aria-hidden="true" />
+                <video
+                  ref={videoRef}
+                  className="opening-video-player"
+                  src="/opening-celebration.mp4"
+                  poster="/opening-celebration-poster.jpg"
+                  controls
+                  autoPlay
+                  playsInline
+                  onPlay={syncPlay}
+                  onPause={syncPause}
+                  onEnded={syncPause}
+                  onSeeked={syncTime}
+                  onRateChange={syncRate}
+                  aria-label="The Chennai Kitchenn opening ceremony video"
+                />
+              </div>
             ) : (
               <div className="opening-poster-cover">
+                <img
+                  src="/opening-celebration-poster.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  className="opening-bg-blur"
+                />
+                <div className="opening-bg-tint" aria-hidden="true" />
                 <img
                   src="/opening-celebration-poster.jpg"
                   alt="Still frame from The Chennai Kitchenn opening ceremony video"
