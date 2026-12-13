@@ -34,16 +34,14 @@ const GOOGLE_REVIEWS_URL = 'https://share.google/g62RdgYgHKPjR43T6'
 const GUEST_REVIEW_VIDEOS = [
   {
     id: 'gv1',
-    label: 'Guest Review 01',
-    caption: 'Video review 01 — Shared at our dining table.',
+    label: 'Guest Video 01',
     videoUrl: '/guest-review-1.mp4',
     posterUrl: '/guest-review-1-poster.jpg',
     isPlaceholder: false,
   },
   {
     id: 'gv2',
-    label: 'Guest Review 02',
-    caption: 'Video review 02 — Shared at our dining table.',
+    label: 'Guest Video 02',
     videoUrl: '/guest-review-2.mp4',
     posterUrl: '/guest-review-2-poster.jpg',
     isPlaceholder: false,
@@ -724,151 +722,141 @@ function OpeningFeature() {
 }
 
 function GuestVideoReviews() {
+  const [activeIdx, setActiveIdx] = useState(0)
   const [playingId, setPlayingId] = useState('')
   const [videoMissing, setVideoMissing] = useState({ gv1: false, gv2: false })
-  const [mobileIdx, setMobileIdx] = useState(0)
-  const videoRefs = useRef({})
-  const trackRef = useRef(null)
+  const videoRef = useRef(null)
 
-  const pauseOtherVideos = activeId => {
-    Object.entries(videoRefs.current).forEach(([id, el]) => {
-      if (id !== activeId && el && !el.paused) {
-        el.pause()
-      }
-    })
+  const featured = GUEST_REVIEW_VIDEOS[activeIdx]
+  const previewIdx = activeIdx === 0 ? 1 : 0
+  const preview = GUEST_REVIEW_VIDEOS[previewIdx]
+
+  const isFeaturedPlayable = !featured.isPlaceholder && !videoMissing[featured.id] && !!featured.videoUrl
+  const isPreviewPlayable = !preview.isPlaceholder && !videoMissing[preview.id] && !!preview.videoUrl
+
+  const handleSelectPreview = () => {
+    setPlayingId('')
+    setActiveIdx(previewIdx)
   }
 
-  const handlePlayClick = id => {
-    const v = videoRefs.current[id]
+  const handleFeaturedPlay = () => {
+    const v = videoRef.current
     if (!v) return
-    pauseOtherVideos(id)
     v.muted = false
-    setPlayingId(id)
+    setPlayingId(featured.id)
     v.play().catch(() => {})
   }
 
-  const handleVideoPlay = id => {
-    pauseOtherVideos(id)
-    setPlayingId(id)
-  }
-
-  const handleVideoPause = id => {
-    setPlayingId(curr => (curr === id ? '' : curr))
-  }
-
-  const handleTrackScroll = () => {
-    const el = trackRef.current
-    if (!el || el.scrollWidth <= el.clientWidth) return
-    const ratio = el.scrollLeft / (el.scrollWidth - el.clientWidth)
-    setMobileIdx(ratio >= 0.5 ? 1 : 0)
-  }
-
-  const scrollToTile = idx => {
-    const el = trackRef.current
-    if (!el) return
-    const tile = el.children[idx]
-    if (tile) {
-      el.scrollTo({ left: tile.offsetLeft - el.offsetLeft, behavior: 'smooth' })
-      setMobileIdx(idx)
-    }
-  }
-
   return (
-    <section className="voices-section" id="guest-videos" aria-labelledby="voices-heading">
-      <div className="voices-header reveal">
+    <section className="guest-video-section" id="guest-videos" aria-labelledby="guest-videos-heading">
+      <div className="guest-video-header reveal">
         <div>
-          <span className="eyebrow"><span></span> GUEST VIDEO REVIEWS</span>
-          <h2 id="voices-heading">Voices from<br/><em>Our Table.</em></h2>
+          <span className="eyebrow"><span></span> GUEST STORIES</span>
+          <h2 id="guest-videos-heading">Pull up<br/><em>a chair.</em></h2>
         </div>
-        <p>Watch two real guest video reviews from dining room tables at The Chennai Kitchenn. Tap play on either video to watch with sound.</p>
+        <p>Select either guest video to watch with sound and playback controls.</p>
       </div>
 
-      <div
-        className="voices-track reveal"
-        ref={trackRef}
-        onScroll={handleTrackScroll}
-        role="region"
-        aria-label="Guest review videos"
-      >
-        {GUEST_REVIEW_VIDEOS.map((item, idx) => {
-          const isPlayable = !item.isPlaceholder && !videoMissing[item.id] && !!item.videoUrl
-          const isPlaying = playingId === item.id
-          return (
-            <figure className="voice-tile" key={item.id} aria-label={item.label}>
-              <div className="voice-media-wrap">
-                {isPlayable ? (
-                  <>
-                    {item.posterUrl && (
-                      <img
-                        src={item.posterUrl}
-                        alt=""
-                        aria-hidden="true"
-                        className="opening-bg-blur"
-                      />
-                    )}
-                    <div className="opening-bg-tint" aria-hidden="true" />
-                    <video
-                      ref={el => { videoRefs.current[item.id] = el }}
-                      className="voice-video"
-                      src={item.videoUrl}
-                      poster={item.posterUrl || undefined}
-                      controls
-                      preload="metadata"
-                      playsInline
-                      onPlay={() => handleVideoPlay(item.id)}
-                      onPause={() => handleVideoPause(item.id)}
-                      onEnded={() => handleVideoPause(item.id)}
-                      onError={() => setVideoMissing(m => ({ ...m, [item.id]: true }))}
-                      aria-label={`${item.label} video player`}
-                    />
-                    {!isPlaying && (
-                      <button
-                        type="button"
-                        className="voice-play-btn"
-                        onClick={() => handlePlayClick(item.id)}
-                        aria-label={`Play ${item.label} with sound`}
-                      >
-                        <span className="opening-play-circle">
-                          <Play size={24} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
-                        </span>
-                        <span className="opening-play-label">Play Video</span>
-                      </button>
-                    )}
-                  </>
-                ) : (
-                  <div className="voice-placeholder" role="region" aria-label={`${item.label} placeholder`}>
-                    <span className="gv-placeholder-icon"><Play size={24} /></span>
-                    <strong>{item.label} Placeholder</strong>
-                    <p>Place the video at <code>frontend/public/guest-review-{idx + 1}.mp4</code> to display it here.</p>
-                  </div>
+      <div className="guest-video-stage reveal">
+        <div className="gv-featured-card">
+          <div className="gv-card-badge">Featured · {featured.label}</div>
+          {isFeaturedPlayable ? (
+            <div className="gv-player-wrap">
+              {featured.posterUrl && (
+                <img
+                  src={featured.posterUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="opening-bg-blur"
+                />
+              )}
+              <div className="opening-bg-tint" aria-hidden="true" />
+              <video
+                key={featured.id}
+                ref={videoRef}
+                className="gv-featured-video"
+                src={featured.videoUrl}
+                poster={featured.posterUrl || undefined}
+                controls
+                preload="metadata"
+                playsInline
+                onPlay={() => setPlayingId(featured.id)}
+                onPause={() => setPlayingId('')}
+                onEnded={() => setPlayingId('')}
+                onError={() => setVideoMissing(m => ({ ...m, [featured.id]: true }))}
+                aria-label={`${featured.label} video review`}
+              />
+              {playingId !== featured.id && (
+                <button
+                  type="button"
+                  className="gv-play-overlay"
+                  onClick={handleFeaturedPlay}
+                  aria-label={`Play ${featured.label} with sound`}
+                >
+                  <span className="opening-play-circle">
+                    <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
+                  </span>
+                  <span className="opening-play-label">Play Video</span>
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="gv-placeholder-box" role="region" aria-label={`${featured.label} placeholder`}>
+              <span className="gv-placeholder-icon"><Play size={26} /></span>
+              <strong>{featured.label} Placeholder</strong>
+              <p>Place your video at <code>frontend/public/guest-review-{activeIdx + 1}.mp4</code> to display it here.</p>
+              <button
+                type="button"
+                className="gv-switch-btn"
+                onClick={handleSelectPreview}
+              >
+                Switch to {preview.label} <ArrowRight size={14}/>
+              </button>
+            </div>
+          )}
+        </div>
+
+        <aside className="gv-preview-col" aria-label="Second guest review video preview">
+          <button
+            type="button"
+            className="gv-preview-card"
+            onClick={handleSelectPreview}
+            aria-label={`Select ${preview.label} as featured video`}
+          >
+            <span className="gv-preview-tag">Up Next</span>
+            {isPreviewPlayable ? (
+              <div className="gv-preview-media">
+                {preview.posterUrl && (
+                  <img
+                    src={preview.posterUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="opening-bg-blur"
+                  />
                 )}
+                <div className="opening-bg-tint" aria-hidden="true" />
+                <img
+                  src={preview.posterUrl}
+                  alt={`Preview still for ${preview.label}`}
+                  className="gv-preview-still"
+                />
+                <span className="gv-preview-play-pill">
+                  <Play size={16} fill="currentColor" />
+                </span>
               </div>
-
-              <figcaption className="voice-caption">
-                <span className="voice-badge">{item.label}</span>
-                <p>{item.caption}</p>
-              </figcaption>
-            </figure>
-          )
-        })}
-      </div>
-
-      <div className="voices-mobile-nav" aria-label="Swipe controls for guest videos">
-        <span className="voices-swipe-hint">Swipe to view both videos</span>
-        <div className="voices-dots">
-          {GUEST_REVIEW_VIDEOS.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`voices-dot-btn ${mobileIdx === idx ? 'active' : ''}`}
-              onClick={() => scrollToTile(idx)}
-              aria-label={`Show ${item.label}`}
-              aria-pressed={mobileIdx === idx}
-            >
-              0{idx + 1}
-            </button>
-          ))}
-        </div>
+            ) : (
+              <div className="gv-preview-placeholder">
+                <span className="gv-placeholder-icon small"><Play size={18} /></span>
+                <span className="gv-preview-ph-text">{preview.label} Placeholder</span>
+                <small>Replace /guest-review-{previewIdx + 1}.mp4</small>
+              </div>
+            )}
+            <div className="gv-preview-meta">
+              <strong>{preview.label}</strong>
+              <span>Tap to load in featured player <ArrowRight size={13}/></span>
+            </div>
+          </button>
+        </aside>
       </div>
     </section>
   )
