@@ -30,6 +30,23 @@ const CONTACT_PHONE_RAW = '917305064463'
 const CONTACT_EMAIL = 'info@svrl.in'
 const MAP_LINK = 'https://maps.app.goo.gl/5iT5QwruCUdtScrf7'
 const GOOGLE_REVIEWS_URL = 'https://share.google/g62RdgYgHKPjR43T6'
+// Guest video reviews: add /guest-review-2.mp4 to frontend/public/ (and optional /guest-review-2-poster.jpg) and set isPlaceholder: false to enable Video 2
+const GUEST_REVIEW_VIDEOS = [
+  {
+    id: 'gv1',
+    label: 'Guest Video 01',
+    videoUrl: '/guest-review-1.mp4',
+    posterUrl: '/guest-review-1-poster.jpg',
+    isPlaceholder: false,
+  },
+  {
+    id: 'gv2',
+    label: 'Guest Video 02 (Placeholder)',
+    videoUrl: '/guest-review-2.mp4',
+    posterUrl: '/guest-review-2-poster.jpg',
+    isPlaceholder: true,
+  },
+]
 const PAGES = ['home', 'about', 'menu', 'gallery', 'contact', 'admin']
 const TITLES = { home: 'A taste of home', about: 'About us', menu: 'Our Menu & Specials', gallery: 'Gallery', contact: 'Reserve a table & contact', admin: 'Admin' }
 const routeOf = () => { const p = HASH ? window.location.hash.slice(1) : window.location.pathname.replace(/^\/|\/$/g, ''); return PAGES.includes(p) ? p : 'home' }
@@ -704,6 +721,147 @@ function OpeningFeature() {
   )
 }
 
+function GuestVideoReviews() {
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [playingId, setPlayingId] = useState('')
+  const [videoMissing, setVideoMissing] = useState({ gv1: false, gv2: false })
+  const videoRef = useRef(null)
+
+  const featured = GUEST_REVIEW_VIDEOS[activeIdx]
+  const previewIdx = activeIdx === 0 ? 1 : 0
+  const preview = GUEST_REVIEW_VIDEOS[previewIdx]
+
+  const isFeaturedPlayable = !featured.isPlaceholder && !videoMissing[featured.id]
+  const isPreviewPlayable = !preview.isPlaceholder && !videoMissing[preview.id]
+
+  const handleSelectPreview = () => {
+    setPlayingId('')
+    setActiveIdx(previewIdx)
+  }
+
+  const handleFeaturedPlay = () => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = false
+    setPlayingId(featured.id)
+    v.play().catch(() => {})
+  }
+
+  return (
+    <section className="guest-video-section" id="guest-videos">
+      <div className="guest-video-header reveal">
+        <div>
+          <span className="eyebrow"><span></span> GUEST STORIES</span>
+          <h2>Pull up<br/><em>a chair.</em></h2>
+        </div>
+        <p>Select either guest video to watch with sound and playback controls.</p>
+      </div>
+
+      <div className="guest-video-stage reveal">
+        <div className="gv-featured-card">
+          <div className="gv-card-badge">Featured · {featured.label}</div>
+          {isFeaturedPlayable ? (
+            <div className="gv-player-wrap">
+              {featured.posterUrl && (
+                <img
+                  src={featured.posterUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="opening-bg-blur"
+                />
+              )}
+              <div className="opening-bg-tint" aria-hidden="true" />
+              <video
+                key={featured.id}
+                ref={videoRef}
+                className="gv-featured-video"
+                src={featured.videoUrl}
+                poster={featured.posterUrl || undefined}
+                controls
+                preload="metadata"
+                playsInline
+                onPlay={() => setPlayingId(featured.id)}
+                onPause={() => setPlayingId('')}
+                onEnded={() => setPlayingId('')}
+                onError={() => setVideoMissing(m => ({ ...m, [featured.id]: true }))}
+                aria-label={`${featured.label} video review`}
+              />
+              {playingId !== featured.id && (
+                <button
+                  type="button"
+                  className="gv-play-overlay"
+                  onClick={handleFeaturedPlay}
+                  aria-label={`Play ${featured.label} with sound`}
+                >
+                  <span className="opening-play-circle">
+                    <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
+                  </span>
+                  <span className="opening-play-label">Play Video</span>
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="gv-placeholder-box" role="region" aria-label={`${featured.label} placeholder`}>
+              <span className="gv-placeholder-icon"><Play size={26} /></span>
+              <strong>{featured.label}</strong>
+              <p>Second guest review video slot — place your file at <code>frontend/public/guest-review-2.mp4</code> and set <code>isPlaceholder: false</code> in <code>GUEST_REVIEW_VIDEOS</code>.</p>
+              <button
+                type="button"
+                className="gv-switch-btn"
+                onClick={handleSelectPreview}
+              >
+                Return to {preview.label} <ArrowRight size={14}/>
+              </button>
+            </div>
+          )}
+        </div>
+
+        <aside className="gv-preview-col" aria-label="Second guest review video preview">
+          <button
+            type="button"
+            className="gv-preview-card"
+            onClick={handleSelectPreview}
+            aria-label={`Select ${preview.label} as featured video`}
+          >
+            <span className="gv-preview-tag">Up Next</span>
+            {isPreviewPlayable ? (
+              <div className="gv-preview-media">
+                {preview.posterUrl && (
+                  <img
+                    src={preview.posterUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="opening-bg-blur"
+                  />
+                )}
+                <div className="opening-bg-tint" aria-hidden="true" />
+                <img
+                  src={preview.posterUrl}
+                  alt={`Preview still for ${preview.label}`}
+                  className="gv-preview-still"
+                />
+                <span className="gv-preview-play-pill">
+                  <Play size={16} fill="currentColor" />
+                </span>
+              </div>
+            ) : (
+              <div className="gv-preview-placeholder">
+                <span className="gv-placeholder-icon small"><Play size={18} /></span>
+                <span className="gv-preview-ph-text">Video 02 Placeholder</span>
+                <small>Replace /guest-review-2.mp4</small>
+              </div>
+            )}
+            <div className="gv-preview-meta">
+              <strong>{preview.label}</strong>
+              <span>Tap to load in featured player <ArrowRight size={13}/></span>
+            </div>
+          </button>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
 function AdminPage({
   go,
   token,
@@ -1277,6 +1435,7 @@ function App() {
       </section>
   )
   const openingSection = <OpeningFeature />
+  const guestVideoSection = <GuestVideoReviews />
   const marqueeSection = <PressMarquee />
   const introSection = (
       <section className="intro-section" id="story"><div className="intro-copy reveal"><h2>Real, traditional<br/><em>home-style food.</em></h2><div className="intro-text"><p>The Chennai Kitchenn began with a simple thought: authentic, traditional home-style food has become hard to find in Chennai. We are a brand-new restaurant, not a franchise, built around that one idea.</p><p>Our menu serves both Veg and Non-Veg dishes, with biryani and rice in both Seeraga Samba and Basmati. Our chefs are traditional cooks we have hired from various regions.</p><button className="text-link" onClick={() => jumpTo('menu')}>Explore our menu <ArrowRight size={16}/></button></div></div>
@@ -1648,7 +1807,7 @@ function App() {
     </div>
 
     <main key={page} className="page page-transition">
-      {page === 'home' && <>{heroSection}{openingSection}{introSection}{menuSection}{gallerySection}{reviewsSection}{reserveSection}{visitSection}</>}
+      {page === 'home' && <>{heroSection}{openingSection}{introSection}{menuSection}{gallerySection}{guestVideoSection}{reviewsSection}{reserveSection}{visitSection}</>}
       {page === 'about' && <>{introSection}{quoteSection}{reviewsSection}</>}
       {page === 'menu' && <>{menuSection}</>}
       {page === 'gallery' && <>{gallerySection}</>}
