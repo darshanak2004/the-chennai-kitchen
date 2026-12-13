@@ -4,13 +4,14 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, C
 import './style.css'
 
 const initialGallery = [
-  { id: 'g1', title: 'Tandoori', image_url: '/dish-bbq-chicken-card.jpg', category: 'Grill & Tandoor' },
-  { id: 'g2', title: 'Chilli Chicken', image_url: '/dish-pepper-chicken-card.jpg', category: 'Signature Starter' },
-  { id: 'g3', title: 'Butter Naan', image_url: '/dish-butter-naan-card.jpg', category: 'Tandoor Breads' },
-  { id: 'g4', title: 'Parotta', image_url: '/dish-parotta-card.jpg', category: 'South Indian Classic' },
-  { id: 'g5', title: 'Chicken Fried Rice', image_url: '/dish-paneer-fried-rice-card.jpg', category: 'Wok & Rice' },
-  { id: 'g6', title: 'Mutton biryani & koluppu kulambu', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
+  { id: 'g1', title: 'Mutton biryani & koluppu kulambu', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
+  { id: 'g2', title: 'Parotta', image_url: '/dish-parotta-card.jpg', category: 'South Indian Classic' },
+  { id: 'g3', title: 'Chicken Fried Rice', image_url: '/dish-paneer-fried-rice-card.jpg', category: 'Wok & Rice' },
+  { id: 'g4', title: 'Chicken Pallipalayam', image_url: '/dish-chicken-pallipalayam-card.jpg', category: 'Kongunadu Special' },
+  { id: 'g5', title: 'Tandoori', image_url: '/dish-bbq-chicken-card.jpg', category: 'Grill & Tandoor' },
+  { id: 'g6', title: 'Chilli Chicken', image_url: '/dish-pepper-chicken-card.jpg', category: 'Signature Starter' },
   { id: 'g7', title: 'Chicken Lollipop', image_url: '/dish-chicken-lollipop-card.jpg', category: 'Crispy Starter' },
+  { id: 'g8', title: 'Butter Naan', image_url: '/dish-butter-naan-card.jpg', category: 'Tandoor Breads' },
 ]
 const BEHIND_THE_FLAMES_ITEMS = [
   { id: 'btf1', title: 'Mutton Biryani', image_url: '/dish-mutton-biryani-card.jpg', category: 'Signature Dum Biryani' },
@@ -23,7 +24,7 @@ const BEHIND_THE_FLAMES_ITEMS = [
   { id: 'btf8', title: 'Warm Heritage Decor & Mural', image_url: '/interior-ambience-4.jpg', category: 'Interior Craft' },
 ]
 const HASH = !!window.__HASH_ROUTER
-const ADDRESS = 'Near Ambattur Industrial Estate Bus Stand, Sai Nagar, MTH Road, Chennai 600058'
+const ADDRESS = 'Ambattur Industrial Estate, Sai Nagar, MTH Road, Chennai 600058'
 const CONTACT_PHONE = '+91 73050 64463'
 const CONTACT_PHONE_RAW = '917305064463'
 const CONTACT_EMAIL = 'info@svrl.in'
@@ -57,13 +58,13 @@ const heroStages = [
   { title: <>Authentic<br/>home-style food.</>, text: 'Real, traditional home-style food of Chennai. Veg & Non-Veg biryanis crafted in both Seeraga Samba and Basmati.' },
   { title: <>Cooked by<br/>traditional chefs.</>, text: 'A brand-new restaurant, not a franchise — bringing regional home-style recipes straight to your table.' },
   { title: <>Seeraga Samba<br/>&amp; Basmati.</>, text: 'Two signature rice varieties, smoky tandoor grills, coastal seafood, curries, flaky parottas, and classic desserts.' },
-  { title: <>Near Ambattur<br/>Bus Stand.</>, text: 'Surrounded by 8–9 IT companies and factories so a proper home-style meal, Veg or Non-Veg, is never far from your desk.' },
+  { title: <>Ambattur<br/>Industrial Estate.</>, text: 'Surrounded by 8–9 IT companies and factories so a proper home-style meal, Veg or Non-Veg, is never far from your desk.' },
 ]
 const WaIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
 const faqs = [
   ['Do you serve both Vegetarian and Non-Vegetarian dishes?', 'Yes! We are the only restaurant within 3 km of Ambattur Industrial Estate serving both authentic Veg and Non-Veg meals — from Veg Dum Biryani, Paneer & Mushroom specials, and Veg Meals to Mutton, Chicken, and Seafood feasts.'],
   ['Which rice varieties are available for Biryani?', 'You can enjoy our biryanis and rice dishes prepared in both aromatic Seeraga Samba and long-grain Basmati, cooked fresh daily by traditional cooks from various regions.'],
-  ['Where are you located and do you welcome walk-ins?', 'We are right near the Ambattur Industrial Estate Bus Stand, surrounded by 8–9 IT companies and factories. Walk-ins are always welcome, or reserve your table above for groups up to 12+.'],
+  ['Where are you located and do you welcome walk-ins?', 'We are located in Ambattur Industrial Estate, surrounded by 8–9 IT companies and factories. Walk-ins are always welcome, or reserve your table above for groups up to 12+.'],
   ['How can I call or message you for bookings?', `Call us directly at ${CONTACT_PHONE}, email ${CONTACT_EMAIL}, or tap the green WhatsApp button to chat with our team instantly.`],
 ]
 const reviews = [
@@ -176,7 +177,8 @@ const SIGNATURE_DISHES = [
   { id: 'c3', name: 'Butter Chicken', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Velvety tomato-and-butter gravy simmered with succulent tandoori chicken.', image: '/dish-bbq-chicken-card.jpg' },
   { id: 'c4', name: 'Kadai Chicken', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Wok-seared chicken with roasted coriander seeds, bell peppers, and onion masala.', image: '/dish-pepper-chicken-card.jpg' },
   { id: 'c5', name: 'Chicken Kuzhambu', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Authentic Chennai home-style chicken curry ideal with parotta or steamed rice.', image: '/dish-curry-leaf-chicken-new.jpg' },
-  { id: 'c6', name: 'Chicken Chukka', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Dry-roasted semi-gravy chicken finished with curry leaves and crushed spices.', image: '/dish-chicken-pallipalayam-new.jpg' },
+  { id: 'c6', name: 'Chicken Chukka', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Chicken', desc: 'Dry-roasted semi-gravy chicken finished with curry leaves and crushed spices.', image: '/dish-chicken-pallipalayam-card.jpg' },
+  { id: 'c7', name: 'Chicken Pallipalayam', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Kongunadu Special', desc: 'Traditional Kongunadu dry-roasted chicken with dried red chillies, shallots, and curry leaves.', image: '/dish-chicken-pallipalayam-card.jpg' },
   { id: 'm1', name: 'Mutton Chukka', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Fork-tender mutton pieces slow-roasted with shallots, fennel, and black pepper.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
   { id: 'm2', name: 'Mutton Pepper Masala', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Bold Tellicherry pepper masala simmered slowly with succulent mutton.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
   { id: 'm3', name: 'Mutton Kuzhambu', category: 'Chicken, Mutton & Seafood', veg: false, badge: 'Mutton', desc: 'Rich, aromatic home-style mutton kuzhambu slow-cooked with country spices.', image: '/dish-mutton-kozhupu-kuzhambu.jpg' },
@@ -1241,8 +1243,8 @@ function App() {
       <section className="visit-section" id="visit">
         <div className="visit-copy reveal">
           <span className="eyebrow dark"><span></span> FIND US</span>
-          <h2>Near Ambattur<br/><em>Industrial Estate.</em></h2>
-          <p>Near the Ambattur Industrial Estate Bus Stand, surrounded by IT companies and factories, so a proper home-style meal, Veg or Non-Veg, is never far from your desk.</p>
+          <h2>Ambattur<br/><em>Industrial Estate.</em></h2>
+          <p>Located in Ambattur Industrial Estate, surrounded by IT companies and factories, so a proper home-style meal, Veg or Non-Veg, is never far from your desk.</p>
           <div className="visit-details">
             <span><MapPin size={17}/><span>Ambattur, Chennai<br/><small>{ADDRESS}</small></span></span>
             <span><Clock3 size={17}/><span>Opening Hours<br/><small>Mon – Sun: 11:30 AM – 11:00 PM</small></span></span>
@@ -1282,7 +1284,7 @@ function App() {
           <div className="hallmark-card">
             <div className="hallmark-icon-wrap"><MapPin size={22}/></div>
             <strong>8–9 IT Companies &amp; Factories</strong>
-            <p>Conveniently located near the Ambattur Industrial Estate Bus Stand, surrounded by 8–9 IT companies and factories.</p>
+            <p>Conveniently located in Ambattur Industrial Estate, surrounded by 8–9 IT companies and factories.</p>
           </div>
           <div className="hallmark-card">
             <div className="hallmark-icon-wrap"><Award size={22}/></div>
@@ -1319,7 +1321,7 @@ function App() {
               <article className="story-chapter-card">
                 <span className="story-chapter-num">FIND US IN AMBATTUR</span>
                 <h3>Traditional Regional Chefs</h3>
-                <p>Our chefs are traditional cooks hired from various regions, cooking daily near the Ambattur Industrial Estate Bus Stand so a wholesome meal is never far from your desk.</p>
+                <p>Our chefs are traditional cooks hired from various regions, cooking daily in Ambattur Industrial Estate so a wholesome meal is never far from your desk.</p>
               </article>
             </div>
           </div>
@@ -1664,7 +1666,7 @@ function App() {
         </div>
         <div className="footer-info-col">
           <span className="footer-col-title">Visit Us</span>
-          <p className="footer-address-text">Near Ambattur Industrial Estate Bus Stand,<br/>Sai Nagar, MTH Road, Chennai 600058</p>
+          <p className="footer-address-text">Ambattur Industrial Estate,<br/>Sai Nagar, MTH Road, Chennai 600058</p>
         </div>
         <div className="footer-links-col">
           <span className="footer-col-title">Connect</span>

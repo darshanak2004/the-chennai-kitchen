@@ -104,13 +104,14 @@ function getContent() {
 }
 const bust = () => { cache = { at: 0, data: cache.data, inflight: null } }
 const defaultGallery = [
-  ['Tandoori', '/dish-bbq-chicken-card.jpg', 'Grill & Tandoor'],
-  ['Chilli Chicken', '/dish-pepper-chicken-card.jpg', 'Signature Starter'],
-  ['Butter Naan', '/dish-butter-naan-card.jpg', 'Tandoor Breads'],
+  ['Mutton biryani & koluppu kulambu', '/dish-mutton-biryani-card.jpg', 'Signature Dum Biryani'],
   ['Parotta', '/dish-parotta-card.jpg', 'South Indian Classic'],
   ['Chicken Fried Rice', '/dish-paneer-fried-rice-card.jpg', 'Wok & Rice'],
-  ['Mutton biryani & koluppu kulambu', '/dish-mutton-biryani-card.jpg', 'Signature Dum Biryani'],
+  ['Chicken Pallipalayam', '/dish-chicken-pallipalayam-card.jpg', 'Kongunadu Special'],
+  ['Tandoori', '/dish-bbq-chicken-card.jpg', 'Grill & Tandoor'],
+  ['Chilli Chicken', '/dish-pepper-chicken-card.jpg', 'Signature Starter'],
   ['Chicken Lollipop', '/dish-chicken-lollipop-card.jpg', 'Crispy Starter'],
+  ['Butter Naan', '/dish-butter-naan-card.jpg', 'Tandoor Breads'],
 ]
 // First run only: put the starter gallery into the database so the admin can edit or delete every photo.
 async function seedDefaults() {
