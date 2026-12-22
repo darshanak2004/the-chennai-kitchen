@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Pause, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, Volume2, VolumeX, X, Youtube } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Pause, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, Volume2, VolumeX, X, Youtube } from 'lucide-react'
 import './style.css'
 
 const initialGallery = [
@@ -34,14 +34,14 @@ const GOOGLE_REVIEWS_URL = 'https://share.google/g62RdgYgHKPjR43T6'
 const GUEST_REVIEW_VIDEOS = [
   {
     id: 'gv1',
-    label: 'Guest Video 01',
+    label: 'Farina Azad',
     videoUrl: '/guest-review-1.mp4',
     posterUrl: '/guest-review-1-poster.jpg',
     isPlaceholder: false,
   },
   {
     id: 'gv2',
-    label: 'Guest Video 02',
+    label: 'Ramar',
     videoUrl: '/guest-review-2.mp4',
     posterUrl: '/guest-review-2-poster.jpg',
     isPlaceholder: false,
@@ -87,39 +87,183 @@ const faqs = [
 const reviews = [
   {
     id: 'r1',
-    name: 'Kavitha Ramachandran',
-    location: 'Ambattur, Chennai',
+    name: 'Kabeer tejus',
+    location: 'Local Guide · 60 reviews',
     rating: 5,
-    dish: 'Dum Chicken Biryani',
-    date: 'Opening Day',
-    comment: 'The fragrance as soon as the dum handi opened was unreal! Perfectly cooked basmati rice where every single grain carries the aroma of whole spices. Tasted just like a festive wedding feast at home.',
+    dish: 'Dinner · ₹200–400',
+    date: '3 weeks ago',
+    comment: 'Had a wonderful experience at Chennai Kitchen! The meat was exceptionally soft, tender, and perfectly cooked, making the food truly enjoyable. The ambience was great, creating a pleasant atmosphere to dine in.',
   },
   {
     id: 'r2',
-    name: 'Suresh Kumar & Family',
-    location: 'Anna Nagar',
+    name: 'Vignesh Thirunavukkarasu',
+    location: 'Local Guide · 57 reviews',
     rating: 5,
-    dish: 'Golden Parotta & Salna',
-    date: 'Yesterday',
-    comment: 'Hands down the flakiest parotta in Chennai. We ordered the special chicken biryani and parotta with mutton gravy. The staff was incredibly welcoming and attentive to our kids.',
+    dish: 'Dine in · ₹200–400',
+    date: '3 weeks ago',
+    comment: 'Top service by the team, special mention to Gunjan for his care and polite service.',
   },
   {
     id: 'r3',
-    name: 'Dr. Vigneshwaran M.',
-    location: 'Mogappair West',
+    name: 'mohamed hussain',
+    location: 'Local Guide · 53 reviews',
     rating: 5,
-    dish: 'Mutton Chukka & House Biryani',
-    date: '2 days ago',
-    comment: 'Authentic flavours cooked with authentic patience — no artificial colours or heavy greasy masalas. The mutton was fork-tender. The Chennai Kitchenn has easily become our weekend regular.',
+    dish: 'Special Meals & Tandoori',
+    date: '3 weeks ago',
+    comment: 'Great food, generous portions and excellent value for money! The Chennai Kitchen Special Meals, Chicken Kalmi Kebab and Tandoori were delicious. Definitely worth visiting! 👍',
   },
   {
     id: 'r4',
-    name: 'Priyanka & Arvind',
-    location: 'Kilpauk, Chennai',
+    name: 'Vignesh Rajasekar',
+    location: '4 reviews · 2 photos',
+    rating: 3,
+    dish: 'Dine in · Lunch',
+    date: '4 weeks ago',
+    comment: 'உணவு பரவாயில்லை, ஆனால் சர்வீஸ் மிகவும் மெதுவாக இருந்தது. மின்ட் லெமன் ஆர்டர் செய்ததற்கு லெமன் சோடா கொடுத்தார்கள். நல்ல உணவு இருந்தும், சர்வீஸ் தாமதம் மற்றும் ஆர்டர் குளறுபடியால் அனுபவம் சுமாராகத்தான் இருந்தது.',
+  },
+  {
+    id: 'r5',
+    name: 'bharathcrown',
+    location: '2 reviews',
+    rating: 4,
+    dish: 'Dine in · Google Review',
+    date: 'a month ago',
+    comment: "Very good .great atmosphere.food also yummy.only thing the service was slow,might be they are new that's why otherwise all good I will recommend to all",
+  },
+  {
+    id: 'r6',
+    name: 'Sarumathi',
+    location: '3 reviews',
     rating: 5,
-    dish: 'Special Non-Veg Platter',
-    date: 'Opening Week',
-    comment: 'Celebrated our family get-together here. The ambience is warm and cozy with tasteful South Indian touches, and the food arrived piping hot. Everyone from grandparents to grandchildren loved it!',
+    dish: 'Google Review',
+    date: '3 weeks ago',
+    comment: 'Food is really nice... affordable...service is good...captain manoj kumar service is good',
+  },
+  {
+    id: 'r7',
+    name: 'Rolex Deepan',
+    location: '1 review',
+    rating: 5,
+    dish: 'Google Review',
+    date: 'a week ago',
+    comment: 'Gunjan good service and food also flavover full satisfied and happy here',
+  },
+  {
+    id: 'r8',
+    name: 'Swty Janaki',
+    location: '8 reviews',
+    rating: 4,
+    dish: 'Dinner · ₹200–400',
+    date: '4 weeks ago',
+    comment: 'Food taste was good price also affordable. Only thing the service was bit slow, it might be they are new ,we can understand. Congrats team',
+  },
+  {
+    id: 'r9',
+    name: 'Kamal Thangaraj',
+    location: '4 reviews · 2 photos',
+    rating: 5,
+    dish: 'Google Review',
+    date: 'Edited a week ago',
+    comment: 'A good experience with faster serving and quality food. Good service by Mr. Gunjan',
+  },
+  {
+    id: 'r10',
+    name: 'Silambarasan Asaithambi',
+    location: 'Local Guide · 12 reviews',
+    rating: 5,
+    dish: 'Google Review',
+    date: '3 weeks ago',
+    comment: 'Good quality food 👍 Good service by Gunjan 👍',
+  },
+  {
+    id: 'r11',
+    name: 'andrew devprasath',
+    location: 'Local Guide · 12 reviews',
+    rating: 5,
+    dish: 'Google Review',
+    date: 'a week ago',
+    comment: 'Lovely food ,great ambience & best service. Must visit food joint ❤️❤️❤️❤️',
+  },
+  {
+    id: 'r12',
+    name: 'Bob Rajesh',
+    location: 'Local Guide · 12 reviews',
+    rating: 5,
+    dish: 'Non-Veg Specials',
+    date: '3 weeks ago',
+    comment: 'Almost we tried half of the non veg dishes with my office gang and the taste was excellent and the service was really good. Special thanks to Gunjan for his service.',
+  },
+  {
+    id: 'r13',
+    name: 'Gowcigan',
+    location: '3 reviews',
+    rating: 5,
+    dish: 'Google Review',
+    date: '2 weeks ago',
+    comment: 'Nice ambience, good service (Manoj kumar), and worth for money',
+  },
+  {
+    id: 'r14',
+    name: 'Swetha',
+    location: '1 review',
+    rating: 4,
+    dish: 'Dragon & Honey Chicken',
+    date: 'a week ago',
+    comment: 'Dragon and honey chicken is good and Biryani is slightly blunt it can be better but excellent service and mr. Manoj Kumar doing good',
+  },
+  {
+    id: 'r15',
+    name: 'Priyadarshini Santhoshkumar',
+    location: '2 reviews',
+    rating: 5,
+    dish: 'Google Review',
+    date: '3 weeks ago',
+    comment: 'All the factors of a good restaurant are evident in this spot. Taste of food hospitality and ambience are well taken care.',
+  },
+  {
+    id: 'r16',
+    name: 'Venkatesh Ks',
+    location: 'Local Guide · 13 reviews',
+    rating: 5,
+    dish: 'Special Meals · ₹200–400',
+    date: '2 weeks ago',
+    comment: 'Food was awesome. We tried special meals which includes pallipalayam, karuvadu thokku, and chicken fry.',
+  },
+  {
+    id: 'r17',
+    name: 'Kanagaraj Rajendran',
+    location: '4 reviews',
+    rating: 5,
+    dish: 'Google Review',
+    date: '3 weeks ago',
+    comment: 'Excellent service, specifically service by gunjan.. Affordable price with quality food',
+  },
+  {
+    id: 'r18',
+    name: 'Priya Mohan',
+    location: '6 reviews',
+    rating: 5,
+    dish: '₹2,000+ · Google Review',
+    date: '2 weeks ago',
+    comment: 'Good food and taste al so very good',
+  },
+  {
+    id: 'r19',
+    name: 'Prasad Symonds',
+    location: '2 reviews · 1 photo',
+    rating: 5,
+    dish: '₹200–400 · Google Review',
+    date: '2 weeks ago',
+    comment: 'Very good food and ambience is in top notch🔥',
+  },
+  {
+    id: 'r20',
+    name: 'Ajith Kumar',
+    location: '1 review',
+    rating: 5,
+    dish: 'Google Review',
+    date: '3 weeks ago',
+    comment: 'One of the beautyful restaurant in Chennai and food quality an quantity good',
   },
 ]
 
@@ -725,26 +869,75 @@ function GuestVideoReviews() {
   const [activeIdx, setActiveIdx] = useState(0)
   const [playingId, setPlayingId] = useState('')
   const [videoMissing, setVideoMissing] = useState({ gv1: false, gv2: false })
-  const videoRef = useRef(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const videoRefs = useRef({})
+  const trackRef = useRef(null)
+  const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0 })
 
-  const featured = GUEST_REVIEW_VIDEOS[activeIdx]
-  const previewIdx = activeIdx === 0 ? 1 : 0
-  const preview = GUEST_REVIEW_VIDEOS[previewIdx]
-
-  const isFeaturedPlayable = !featured.isPlaceholder && !videoMissing[featured.id] && !!featured.videoUrl
-  const isPreviewPlayable = !preview.isPlaceholder && !videoMissing[preview.id] && !!preview.videoUrl
-
-  const handleSelectPreview = () => {
-    setPlayingId('')
-    setActiveIdx(previewIdx)
+  const pauseOtherVideos = activeId => {
+    Object.entries(videoRefs.current).forEach(([id, el]) => {
+      if (id !== activeId && el && !el.paused) {
+        el.pause()
+      }
+    })
   }
 
-  const handleFeaturedPlay = () => {
-    const v = videoRef.current
+  const handlePlayClick = id => {
+    const v = videoRefs.current[id]
     if (!v) return
+    pauseOtherVideos(id)
     v.muted = false
-    setPlayingId(featured.id)
+    setPlayingId(id)
     v.play().catch(() => {})
+  }
+
+  const handleVideoPlay = id => {
+    pauseOtherVideos(id)
+    setPlayingId(id)
+  }
+
+  const handleVideoPause = id => {
+    setPlayingId(curr => (curr === id ? '' : curr))
+  }
+
+  const swipeToCard = idx => {
+    const clamped = Math.max(0, Math.min(GUEST_REVIEW_VIDEOS.length - 1, idx))
+    setActiveIdx(clamped)
+    const el = trackRef.current
+    if (!el) return
+    const card = el.children[clamped]
+    if (card) {
+      el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
+    }
+  }
+
+  const handleTrackScroll = () => {
+    const el = trackRef.current
+    if (!el || el.scrollWidth <= el.clientWidth) return
+    const ratio = el.scrollLeft / (el.scrollWidth - el.clientWidth)
+    setActiveIdx(ratio >= 0.5 ? 1 : 0)
+  }
+
+  const handlePointerDown = e => {
+    if (e.target.closest('button, video')) return
+    const el = trackRef.current
+    if (!el) return
+    dragStateRef.current = { active: true, startX: e.clientX, scrollLeft: el.scrollLeft }
+    setIsDragging(true)
+  }
+
+  const handlePointerMove = e => {
+    if (!dragStateRef.current.active) return
+    const el = trackRef.current
+    if (!el) return
+    const delta = e.clientX - dragStateRef.current.startX
+    el.scrollLeft = dragStateRef.current.scrollLeft - delta
+  }
+
+  const handlePointerUp = () => {
+    if (!dragStateRef.current.active) return
+    dragStateRef.current.active = false
+    setIsDragging(false)
   }
 
   return (
@@ -754,109 +947,124 @@ function GuestVideoReviews() {
           <span className="eyebrow"><span></span> GUEST STORIES</span>
           <h2 id="guest-videos-heading">Pull up<br/><em>a chair.</em></h2>
         </div>
-        <p>Select either guest video to watch with sound and playback controls.</p>
+        <div className="gv-header-right">
+          <p>Swipe through our guest video cards and tap play to watch with sound.</p>
+          <div className="gv-swipe-pills" role="tablist" aria-label="Choose guest video card">
+            {GUEST_REVIEW_VIDEOS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={activeIdx === idx}
+                className={`gv-name-pill ${activeIdx === idx ? 'active' : ''}`}
+                onClick={() => swipeToCard(idx)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="guest-video-stage reveal">
-        <div className="gv-featured-card">
-          <div className="gv-card-badge">Featured · {featured.label}</div>
-          {isFeaturedPlayable ? (
-            <div className="gv-player-wrap">
-              {featured.posterUrl && (
-                <img
-                  src={featured.posterUrl}
-                  alt=""
-                  aria-hidden="true"
-                  className="opening-bg-blur"
-                />
-              )}
-              <div className="opening-bg-tint" aria-hidden="true" />
-              <video
-                key={featured.id}
-                ref={videoRef}
-                className="gv-featured-video"
-                src={featured.videoUrl}
-                poster={featured.posterUrl || undefined}
-                controls
-                preload="metadata"
-                playsInline
-                onPlay={() => setPlayingId(featured.id)}
-                onPause={() => setPlayingId('')}
-                onEnded={() => setPlayingId('')}
-                onError={() => setVideoMissing(m => ({ ...m, [featured.id]: true }))}
-                aria-label={`${featured.label} video review`}
-              />
-              {playingId !== featured.id && (
-                <button
-                  type="button"
-                  className="gv-play-overlay"
-                  onClick={handleFeaturedPlay}
-                  aria-label={`Play ${featured.label} with sound`}
-                >
-                  <span className="opening-play-circle">
-                    <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
-                  </span>
-                  <span className="opening-play-label">Play Video</span>
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="gv-placeholder-box" role="region" aria-label={`${featured.label} placeholder`}>
-              <span className="gv-placeholder-icon"><Play size={26} /></span>
-              <strong>{featured.label} Placeholder</strong>
-              <p>Place your video at <code>frontend/public/guest-review-{activeIdx + 1}.mp4</code> to display it here.</p>
-              <button
-                type="button"
-                className="gv-switch-btn"
-                onClick={handleSelectPreview}
+      <div className="gv-swipe-shell reveal">
+        <div
+          className={`gv-swipe-track ${isDragging ? 'dragging' : ''}`}
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          role="region"
+          aria-label="Swipeable guest review video cards"
+        >
+          {GUEST_REVIEW_VIDEOS.map((item, idx) => {
+            const isPlayable = !item.isPlaceholder && !videoMissing[item.id] && !!item.videoUrl
+            const isPlaying = playingId === item.id
+            return (
+              <article
+                className={`gv-swipe-card ${activeIdx === idx ? 'active' : ''}`}
+                key={item.id}
+                aria-label={item.label}
               >
-                Switch to {preview.label} <ArrowRight size={14}/>
-              </button>
-            </div>
-          )}
+                <div className="gv-card-badge">{item.label}</div>
+                {isPlayable ? (
+                  <div className="gv-player-wrap">
+                    {item.posterUrl && (
+                      <img
+                        src={item.posterUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="opening-bg-blur"
+                      />
+                    )}
+                    <div className="opening-bg-tint" aria-hidden="true" />
+                    <video
+                      ref={el => { videoRefs.current[item.id] = el }}
+                      className="gv-featured-video"
+                      src={item.videoUrl}
+                      poster={item.posterUrl || undefined}
+                      controls
+                      preload="metadata"
+                      playsInline
+                      onPlay={() => handleVideoPlay(item.id)}
+                      onPause={() => handleVideoPause(item.id)}
+                      onEnded={() => handleVideoPause(item.id)}
+                      onError={() => setVideoMissing(m => ({ ...m, [item.id]: true }))}
+                      aria-label={`${item.label} video review`}
+                    />
+                    {!isPlaying && (
+                      <button
+                        type="button"
+                        className="gv-play-overlay"
+                        onClick={() => handlePlayClick(item.id)}
+                        aria-label={`Play ${item.label} video with sound`}
+                      >
+                        <span className="opening-play-circle">
+                          <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
+                        </span>
+                        <span className="opening-play-label">Play Video</span>
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="gv-placeholder-box" role="region" aria-label={`${item.label} placeholder`}>
+                    <span className="gv-placeholder-icon"><Play size={26} /></span>
+                    <strong>{item.label} Placeholder</strong>
+                    <p>Place your video at <code>frontend/public/guest-review-{idx + 1}.mp4</code> to display it here.</p>
+                  </div>
+                )}
+                <div className="gv-card-footer">
+                  <strong>{item.label}</strong>
+                  <span>Tap play to watch with sound</span>
+                </div>
+              </article>
+            )
+          })}
         </div>
 
-        <aside className="gv-preview-col" aria-label="Second guest review video preview">
+        <div className="gv-swipe-controls" aria-label="Swipe controls">
           <button
             type="button"
-            className="gv-preview-card"
-            onClick={handleSelectPreview}
-            aria-label={`Select ${preview.label} as featured video`}
+            className="gv-arrow-btn"
+            onClick={() => swipeToCard(activeIdx - 1)}
+            disabled={activeIdx === 0}
+            aria-label="Previous guest video"
           >
-            <span className="gv-preview-tag">Up Next</span>
-            {isPreviewPlayable ? (
-              <div className="gv-preview-media">
-                {preview.posterUrl && (
-                  <img
-                    src={preview.posterUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="opening-bg-blur"
-                  />
-                )}
-                <div className="opening-bg-tint" aria-hidden="true" />
-                <img
-                  src={preview.posterUrl}
-                  alt={`Preview still for ${preview.label}`}
-                  className="gv-preview-still"
-                />
-                <span className="gv-preview-play-pill">
-                  <Play size={16} fill="currentColor" />
-                </span>
-              </div>
-            ) : (
-              <div className="gv-preview-placeholder">
-                <span className="gv-placeholder-icon small"><Play size={18} /></span>
-                <span className="gv-preview-ph-text">{preview.label} Placeholder</span>
-                <small>Replace /guest-review-{previewIdx + 1}.mp4</small>
-              </div>
-            )}
-            <div className="gv-preview-meta">
-              <strong>{preview.label}</strong>
-              <span>Tap to load in featured player <ArrowRight size={13}/></span>
-            </div>
+            <ChevronLeft size={18}/>
           </button>
-        </aside>
+          <span className="gv-swipe-hint">Swipe cards · {activeIdx + 1} / {GUEST_REVIEW_VIDEOS.length}</span>
+          <button
+            type="button"
+            className="gv-arrow-btn"
+            onClick={() => swipeToCard(activeIdx + 1)}
+            disabled={activeIdx === GUEST_REVIEW_VIDEOS.length - 1}
+            aria-label="Next guest video"
+          >
+            <ChevronRight size={18}/>
+          </button>
+        </div>
       </div>
     </section>
   )
