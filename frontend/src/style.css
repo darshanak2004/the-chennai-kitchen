@@ -3034,12 +3034,11 @@ html, body, #root {
 }
 .gv-thumb-play {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  right: 16px;
+  bottom: 16px;
   z-index: 3;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -3051,7 +3050,7 @@ html, body, #root {
 }
 .gv-preview-tile:hover .gv-thumb-play,
 .gv-preview-tile:focus-visible .gv-thumb-play {
-  transform: translate(-50%, -50%) scale(1.1);
+  transform: scale(1.1);
   box-shadow: 0 14px 36px rgba(223, 185, 104, 0.55);
 }
 .gv-tile-meta {

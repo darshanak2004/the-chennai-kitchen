@@ -1545,7 +1545,7 @@ function App() {
           <h2>Ambattur<br/><em>Industrial Estate.</em></h2>
           <p>Located in Ambattur Industrial Estate, surrounded by IT companies and factories, so a proper home-style meal, Veg or Non-Veg, is never far from your desk.</p>
           <div className="visit-details">
-            <span><MapPin size={17}/><span>Ambattur, Chennai<br/><small>{ADDRESS}</small></span></span>
+            <span><MapPin size={17}/><span>Ambattur Industrial Estate<br/><small>{ADDRESS}</small></span></span>
             <span><Clock3 size={17}/><span>Opening Hours<br/><small>Mon – Sun: 11:30 AM – 11:00 PM</small></span></span>
             <span><Phone size={17}/><span>Call us<br/><small><a href={`tel:+${CONTACT_PHONE_RAW}`}>{CONTACT_PHONE}</a> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></small></span></span>
           </div>
