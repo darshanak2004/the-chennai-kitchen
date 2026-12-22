@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, ChevronRight, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Pause, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, Volume2, VolumeX, X, Youtube } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Pause, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, Volume2, VolumeX, X, Youtube } from 'lucide-react'
 import './style.css'
 
 const initialGallery = [
@@ -866,206 +866,137 @@ function OpeningFeature() {
 }
 
 function GuestVideoReviews() {
-  const [activeIdx, setActiveIdx] = useState(0)
-  const [playingId, setPlayingId] = useState('')
+  const [activeVideo, setActiveVideo] = useState(null)
   const [videoMissing, setVideoMissing] = useState({ gv1: false, gv2: false })
-  const [isDragging, setIsDragging] = useState(false)
-  const videoRefs = useRef({})
-  const trackRef = useRef(null)
-  const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0 })
+  const modalVideoRef = useRef(null)
 
-  const pauseOtherVideos = activeId => {
-    Object.entries(videoRefs.current).forEach(([id, el]) => {
-      if (id !== activeId && el && !el.paused) {
-        el.pause()
+  const pauseAllVideos = exceptEl => {
+    document.querySelectorAll('video').forEach(v => {
+      if (v !== exceptEl && !v.paused) {
+        v.pause()
       }
     })
   }
 
-  const handlePlayClick = id => {
-    const v = videoRefs.current[id]
-    if (!v) return
-    pauseOtherVideos(id)
-    v.muted = false
-    setPlayingId(id)
-    v.play().catch(() => {})
-  }
-
-  const handleVideoPlay = id => {
-    pauseOtherVideos(id)
-    setPlayingId(id)
-  }
-
-  const handleVideoPause = id => {
-    setPlayingId(curr => (curr === id ? '' : curr))
-  }
-
-  const swipeToCard = idx => {
-    const clamped = Math.max(0, Math.min(GUEST_REVIEW_VIDEOS.length - 1, idx))
-    setActiveIdx(clamped)
-    const el = trackRef.current
-    if (!el) return
-    const card = el.children[clamped]
-    if (card) {
-      el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
+  const closeModal = () => {
+    const v = modalVideoRef.current
+    if (v && !v.paused) {
+      v.pause()
     }
+    setActiveVideo(null)
   }
 
-  const handleTrackScroll = () => {
-    const el = trackRef.current
-    if (!el || el.scrollWidth <= el.clientWidth) return
-    const ratio = el.scrollLeft / (el.scrollWidth - el.clientWidth)
-    setActiveIdx(ratio >= 0.5 ? 1 : 0)
+  const openVideo = item => {
+    pauseAllVideos(null)
+    setActiveVideo(item)
   }
 
-  const handlePointerDown = e => {
-    if (e.target.closest('button, video')) return
-    const el = trackRef.current
-    if (!el) return
-    dragStateRef.current = { active: true, startX: e.clientX, scrollLeft: el.scrollLeft }
-    setIsDragging(true)
-  }
-
-  const handlePointerMove = e => {
-    if (!dragStateRef.current.active) return
-    const el = trackRef.current
-    if (!el) return
-    const delta = e.clientX - dragStateRef.current.startX
-    el.scrollLeft = dragStateRef.current.scrollLeft - delta
-  }
-
-  const handlePointerUp = () => {
-    if (!dragStateRef.current.active) return
-    dragStateRef.current.active = false
-    setIsDragging(false)
-  }
+  useEffect(() => {
+    if (!activeVideo) return
+    const onKeyDown = e => {
+      if (e.key === 'Escape') closeModal()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    const v = modalVideoRef.current
+    if (v) {
+      pauseAllVideos(v)
+      v.muted = false
+      v.play().catch(() => {})
+    }
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeVideo])
 
   return (
     <section className="guest-video-section" id="guest-videos" aria-labelledby="guest-videos-heading">
       <div className="guest-video-header reveal">
-        <div>
-          <span className="eyebrow"><span></span> GUEST STORIES</span>
-          <h2 id="guest-videos-heading">Celebrity<br/><em>Reviews.</em></h2>
-        </div>
-        <div className="gv-header-right">
-          <p>Swipe through our guest video cards and tap play to watch with sound.</p>
-          <div className="gv-swipe-pills" role="tablist" aria-label="Choose guest video card">
-            {GUEST_REVIEW_VIDEOS.map((item, idx) => (
+        <span className="eyebrow"><span></span> GUEST STORIES</span>
+        <h2 id="guest-videos-heading">Celebrity <em>Reviews</em></h2>
+      </div>
+
+      <div className="gv-cards-grid reveal">
+        {GUEST_REVIEW_VIDEOS.map((item, idx) => {
+          const isAvailable = !item.isPlaceholder && !videoMissing[item.id] && !!item.videoUrl
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className="gv-preview-tile"
+              onClick={() => openVideo(item)}
+              aria-label={`Watch review video from ${item.label}`}
+            >
+              <div className="gv-thumb-box">
+                {item.posterUrl && (
+                  <>
+                    <img
+                      src={item.posterUrl}
+                      alt=""
+                      aria-hidden="true"
+                      className="gv-thumb-blur"
+                    />
+                    <div className="gv-thumb-scrim" aria-hidden="true" />
+                    <img
+                      src={item.posterUrl}
+                      alt={`${item.label} review thumbnail`}
+                      className="gv-thumb-still"
+                    />
+                  </>
+                )}
+                <span className="gv-thumb-play" aria-hidden="true">
+                  <Play size={20} fill="currentColor" strokeWidth={1.6} style={{ marginLeft: '2px' }} />
+                </span>
+              </div>
+              <div className="gv-tile-meta">
+                <strong className="gv-tile-name">{item.label}</strong>
+                <span className="gv-tile-cta">
+                  {isAvailable ? 'Watch Review' : `Video ${idx + 1} Unavailable`}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </span>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      {activeVideo && (
+        <div
+          className="gv-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeVideo.label} celebrity review player`}
+          onClick={closeModal}
+        >
+          <div className="gv-modal-dialog" onClick={e => e.stopPropagation()}>
+            <div className="gv-modal-bar">
+              <div className="gv-modal-title">
+                <span className="gv-modal-eyebrow">GUEST STORIES</span>
+                <strong>{activeVideo.label}</strong>
+              </div>
               <button
-                key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={activeIdx === idx}
-                className={`gv-name-pill ${activeIdx === idx ? 'active' : ''}`}
-                onClick={() => swipeToCard(idx)}
+                className="gv-modal-close"
+                onClick={closeModal}
+                aria-label="Close video popup"
               >
-                {item.label}
+                <X size={20} />
               </button>
-            ))}
+            </div>
+            <div className="gv-modal-video-wrap">
+              <video
+                key={activeVideo.id}
+                ref={modalVideoRef}
+                className="gv-modal-video"
+                src={activeVideo.videoUrl}
+                poster={activeVideo.posterUrl || undefined}
+                controls
+                playsInline
+                onPlay={() => pauseAllVideos(modalVideoRef.current)}
+                onError={() => setVideoMissing(m => ({ ...m, [activeVideo.id]: true }))}
+                aria-label={`${activeVideo.label} video review`}
+              />
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className="gv-swipe-shell reveal">
-        <div
-          className={`gv-swipe-track ${isDragging ? 'dragging' : ''}`}
-          ref={trackRef}
-          onScroll={handleTrackScroll}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-          role="region"
-          aria-label="Swipeable guest review video cards"
-        >
-          {GUEST_REVIEW_VIDEOS.map((item, idx) => {
-            const isPlayable = !item.isPlaceholder && !videoMissing[item.id] && !!item.videoUrl
-            const isPlaying = playingId === item.id
-            return (
-              <article
-                className={`gv-swipe-card ${activeIdx === idx ? 'active' : ''}`}
-                key={item.id}
-                aria-label={item.label}
-              >
-                <div className="gv-card-badge">{item.label}</div>
-                {isPlayable ? (
-                  <div className="gv-player-wrap">
-                    {item.posterUrl && (
-                      <img
-                        src={item.posterUrl}
-                        alt=""
-                        aria-hidden="true"
-                        className="opening-bg-blur"
-                      />
-                    )}
-                    <div className="opening-bg-tint" aria-hidden="true" />
-                    <video
-                      ref={el => { videoRefs.current[item.id] = el }}
-                      className="gv-featured-video"
-                      src={item.videoUrl}
-                      poster={item.posterUrl || undefined}
-                      controls
-                      preload="metadata"
-                      playsInline
-                      onPlay={() => handleVideoPlay(item.id)}
-                      onPause={() => handleVideoPause(item.id)}
-                      onEnded={() => handleVideoPause(item.id)}
-                      onError={() => setVideoMissing(m => ({ ...m, [item.id]: true }))}
-                      aria-label={`${item.label} video review`}
-                    />
-                    {!isPlaying && (
-                      <button
-                        type="button"
-                        className="gv-play-overlay"
-                        onClick={() => handlePlayClick(item.id)}
-                        aria-label={`Play ${item.label} video with sound`}
-                      >
-                        <span className="opening-play-circle">
-                          <Play size={26} fill="currentColor" strokeWidth={1.5} style={{ marginLeft: '3px' }} />
-                        </span>
-                        <span className="opening-play-label">Play Video</span>
-                      </button>
-                    )}
-                  </div>
-                ) : (
-                  <div className="gv-placeholder-box" role="region" aria-label={`${item.label} placeholder`}>
-                    <span className="gv-placeholder-icon"><Play size={26} /></span>
-                    <strong>{item.label} Placeholder</strong>
-                    <p>Place your video at <code>frontend/public/guest-review-{idx + 1}.mp4</code> to display it here.</p>
-                  </div>
-                )}
-                <div className="gv-card-footer">
-                  <strong>{item.label}</strong>
-                  <span>Tap play to watch with sound</span>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-
-        <div className="gv-swipe-controls" aria-label="Swipe controls">
-          <button
-            type="button"
-            className="gv-arrow-btn"
-            onClick={() => swipeToCard(activeIdx - 1)}
-            disabled={activeIdx === 0}
-            aria-label="Previous guest video"
-          >
-            <ChevronLeft size={18}/>
-          </button>
-          <span className="gv-swipe-hint">Swipe cards · {activeIdx + 1} / {GUEST_REVIEW_VIDEOS.length}</span>
-          <button
-            type="button"
-            className="gv-arrow-btn"
-            onClick={() => swipeToCard(activeIdx + 1)}
-            disabled={activeIdx === GUEST_REVIEW_VIDEOS.length - 1}
-            aria-label="Next guest video"
-          >
-            <ChevronRight size={18}/>
-          </button>
-        </div>
-      </div>
+      )}
     </section>
   )
 }
