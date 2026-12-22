@@ -945,7 +945,7 @@ function GuestVideoReviews() {
       <div className="guest-video-header reveal">
         <div>
           <span className="eyebrow"><span></span> GUEST STORIES</span>
-          <h2 id="guest-videos-heading">Pull up<br/><em>a chair.</em></h2>
+          <h2 id="guest-videos-heading">Celebrity<br/><em>Reviews.</em></h2>
         </div>
         <div className="gv-header-right">
           <p>Swipe through our guest video cards and tap play to watch with sound.</p>
@@ -1672,7 +1672,7 @@ function App() {
         {page === 'about' && (
           <div className="story-chapters-grid reveal" style={{ marginTop: '48px', paddingTop: '8px' }}>
             <div className="story-chapters-visual">
-              <img src="/dish-mutton-biriyani-new.jpg" alt="Mutton Biriyani — The Chennai Kitchenn" />
+              <img src="/about-mutton-biryani.jpg" alt="Mutton Biryani with Raita & Koluppu Kulambu — The Chennai Kitchenn" />
             </div>
             <div className="story-chapters-list">
               <article className="story-chapter-card">
