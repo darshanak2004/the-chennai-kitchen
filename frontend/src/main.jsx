@@ -1768,7 +1768,7 @@ function App() {
       <div className="section-heading reveal">
         <div>
           <span className="eyebrow dark"><span></span> GOOGLE REVIEWS</span>
-          <h2>Loved by those<br/><em>who pulled up a chair.</em></h2>
+          <h2>Directly from<br/><em>our Customers.</em></h2>
         </div>
         <div className="reviews-heading-right">
           <p>Real stories, generous plates, and genuine feedback from our guests in Ambattur, Chennai.</p>
