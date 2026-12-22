@@ -1670,7 +1670,7 @@ function App() {
           </div>
         </div>
         {page === 'about' && (
-          <div className="story-chapters-grid reveal" style={{ marginTop: '48px', paddingTop: '8px' }}>
+          <div className="story-chapters-grid reveal">
             <div className="story-chapters-visual">
               <img src="/about-mutton-biryani.jpg" alt="Mutton Biryani with Raita & Koluppu Kulambu — The Chennai Kitchenn" />
             </div>
