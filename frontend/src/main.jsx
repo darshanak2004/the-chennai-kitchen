@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { ArrowDown, ArrowRight, ArrowUpRight, Award, Calendar, Check, ChefHat, ChevronDown, ChevronLeft, Clock3, Download, Facebook, FileText, Instagram, MapPin, Menu, Pause, Phone, Minus, Plus, Play, Sparkles, Star, Utensils, Volume2, VolumeX, X, Youtube } from 'lucide-react'
 import './style.css'
@@ -957,7 +958,7 @@ function GuestVideoReviews() {
         })}
       </div>
 
-      {activeVideo && (
+      {activeVideo && createPortal(
         <div
           className="gv-modal-backdrop"
           role="dialog"
@@ -995,7 +996,8 @@ function GuestVideoReviews() {
               />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   )
