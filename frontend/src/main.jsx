@@ -31,7 +31,16 @@ const CONTACT_PHONE_RAW = '917305064463'
 const CONTACT_EMAIL = 'info@svrl.in'
 const MAP_LINK = 'https://maps.app.goo.gl/5iT5QwruCUdtScrf7'
 const GOOGLE_REVIEWS_URL = 'https://share.google/g62RdgYgHKPjR43T6'
-// Guest video reviews: both real review videos or set isPlaceholder: true if a path is unavailable
+// Featured cinematic gallery film (Vj AD)
+const VJ_AD_VIDEO = {
+  id: 'vj-ad',
+  label: 'Vj AD',
+  eyebrow: 'FEATURED FILM',
+  caption: 'Step inside The Chennai Kitchenn — aroma, warmth & hospitality.',
+  videoUrl: '/vj-ad.mp4',
+  posterUrl: '/vj-ad-poster.jpg',
+}
+// Guest video reviews: Farina Azad, Ramar, and Madurai Muthu (placeholder until MP4 is uploaded)
 const GUEST_REVIEW_VIDEOS = [
   {
     id: 'gv1',
@@ -46,6 +55,13 @@ const GUEST_REVIEW_VIDEOS = [
     videoUrl: '/guest-review-2.mp4',
     posterUrl: '/guest-review-2-poster.jpg',
     isPlaceholder: false,
+  },
+  {
+    id: 'gv3',
+    label: 'Madurai Muthu',
+    videoUrl: '/madurai-muthu-review.mp4',
+    posterUrl: '/madurai-muthu-poster.jpg',
+    isPlaceholder: true,
   },
 ]
 const PAGES = ['home', 'about', 'menu', 'gallery', 'contact', 'admin']
@@ -866,9 +882,7 @@ function OpeningFeature() {
   )
 }
 
-function GuestVideoReviews() {
-  const [activeVideo, setActiveVideo] = useState(null)
-  const [videoMissing, setVideoMissing] = useState({ gv1: false, gv2: false })
+function CinematicVideoModal({ item, eyebrow = 'GUEST STORIES', onClose, onError }) {
   const modalVideoRef = useRef(null)
 
   const pauseAllVideos = exceptEl => {
@@ -879,33 +893,97 @@ function GuestVideoReviews() {
     })
   }
 
-  const closeModal = () => {
+  const handleClose = () => {
     const v = modalVideoRef.current
     if (v && !v.paused) {
       v.pause()
     }
-    setActiveVideo(null)
-  }
-
-  const openVideo = item => {
-    pauseAllVideos(null)
-    setActiveVideo(item)
+    onClose()
   }
 
   useEffect(() => {
-    if (!activeVideo) return
+    if (!item) return
     const onKeyDown = e => {
-      if (e.key === 'Escape') closeModal()
+      if (e.key === 'Escape') handleClose()
     }
     window.addEventListener('keydown', onKeyDown)
     const v = modalVideoRef.current
-    if (v) {
+    if (v && !item.isPlaceholder) {
       pauseAllVideos(v)
       v.muted = false
       v.play().catch(() => {})
     }
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeVideo])
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      if (v && !v.paused) {
+        v.pause()
+      }
+    }
+  }, [item])
+
+  if (!item) return null
+
+  return createPortal(
+    <div
+      className="gv-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.label} video player`}
+      onClick={handleClose}
+    >
+      <div className="gv-modal-dialog" onClick={e => e.stopPropagation()}>
+        <div className="gv-modal-bar">
+          <div className="gv-modal-title">
+            <span className="gv-modal-eyebrow">{item.eyebrow || eyebrow}</span>
+            <strong>{item.label}</strong>
+          </div>
+          <button
+            type="button"
+            className="gv-modal-close"
+            onClick={handleClose}
+            aria-label="Close video popup"
+          >
+            <X size={20} />
+          </button>
+        </div>
+        <div className="gv-modal-video-wrap">
+          {item.isPlaceholder ? (
+            <div className="gv-modal-placeholder">
+              <span className="gv-placeholder-icon"><Play size={26} /></span>
+              <strong>{item.label}</strong>
+              <p>Place the video file at <code>frontend/public/madurai-muthu-review.mp4</code> (and poster at <code>madurai-muthu-poster.jpg</code>) and set <code>isPlaceholder: false</code> in <code>GUEST_REVIEW_VIDEOS</code>.</p>
+            </div>
+          ) : (
+            <video
+              key={item.id}
+              ref={modalVideoRef}
+              className="gv-modal-video"
+              src={item.videoUrl}
+              poster={item.posterUrl || undefined}
+              controls
+              playsInline
+              onPlay={() => pauseAllVideos(modalVideoRef.current)}
+              onError={onError}
+              aria-label={`${item.label} video`}
+            />
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body
+  )
+}
+
+function GuestVideoReviews() {
+  const [activeVideo, setActiveVideo] = useState(null)
+  const [videoMissing, setVideoMissing] = useState({ gv1: false, gv2: false, gv3: false })
+
+  const openVideo = item => {
+    document.querySelectorAll('video').forEach(v => {
+      if (!v.paused) v.pause()
+    })
+    setActiveVideo(item)
+  }
 
   return (
     <section className="guest-video-section" id="guest-videos" aria-labelledby="guest-videos-heading">
@@ -915,18 +993,18 @@ function GuestVideoReviews() {
       </div>
 
       <div className="gv-cards-grid reveal">
-        {GUEST_REVIEW_VIDEOS.map((item, idx) => {
-          const isAvailable = !item.isPlaceholder && !videoMissing[item.id] && !!item.videoUrl
+        {GUEST_REVIEW_VIDEOS.map((item) => {
+          const isPlaceholder = item.isPlaceholder || videoMissing[item.id] || !item.videoUrl
           return (
             <button
               key={item.id}
               type="button"
-              className="gv-preview-tile"
-              onClick={() => openVideo(item)}
-              aria-label={`Watch review video from ${item.label}`}
+              className={`gv-preview-tile ${isPlaceholder ? 'placeholder' : ''}`}
+              onClick={() => openVideo({ ...item, isPlaceholder })}
+              aria-label={isPlaceholder ? `${item.label} video coming soon` : `Watch review video from ${item.label}`}
             >
               <div className="gv-thumb-box">
-                {item.posterUrl && (
+                {!isPlaceholder && item.posterUrl ? (
                   <>
                     <img
                       src={item.posterUrl}
@@ -941,6 +1019,11 @@ function GuestVideoReviews() {
                       className="gv-thumb-still"
                     />
                   </>
+                ) : (
+                  <div className="gv-thumb-placeholder">
+                    <span className="gv-ph-badge">COMING SOON</span>
+                    <span className="gv-ph-name">{item.label}</span>
+                  </div>
                 )}
                 <span className="gv-thumb-play" aria-hidden="true">
                   <Play size={20} fill="currentColor" strokeWidth={1.6} style={{ marginLeft: '2px' }} />
@@ -949,7 +1032,7 @@ function GuestVideoReviews() {
               <div className="gv-tile-meta">
                 <strong className="gv-tile-name">{item.label}</strong>
                 <span className="gv-tile-cta">
-                  {isAvailable ? 'Watch Review' : `Video ${idx + 1} Unavailable`}
+                  {isPlaceholder ? 'Add Video' : 'Watch Review'}
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
               </div>
@@ -958,47 +1041,12 @@ function GuestVideoReviews() {
         })}
       </div>
 
-      {activeVideo && createPortal(
-        <div
-          className="gv-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${activeVideo.label} celebrity review player`}
-          onClick={closeModal}
-        >
-          <div className="gv-modal-dialog" onClick={e => e.stopPropagation()}>
-            <div className="gv-modal-bar">
-              <div className="gv-modal-title">
-                <span className="gv-modal-eyebrow">GUEST STORIES</span>
-                <strong>{activeVideo.label}</strong>
-              </div>
-              <button
-                type="button"
-                className="gv-modal-close"
-                onClick={closeModal}
-                aria-label="Close video popup"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <div className="gv-modal-video-wrap">
-              <video
-                key={activeVideo.id}
-                ref={modalVideoRef}
-                className="gv-modal-video"
-                src={activeVideo.videoUrl}
-                poster={activeVideo.posterUrl || undefined}
-                controls
-                playsInline
-                onPlay={() => pauseAllVideos(modalVideoRef.current)}
-                onError={() => setVideoMissing(m => ({ ...m, [activeVideo.id]: true }))}
-                aria-label={`${activeVideo.label} video review`}
-              />
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
+      <CinematicVideoModal
+        item={activeVideo}
+        eyebrow="CELEBRITY REVIEWS"
+        onClose={() => setActiveVideo(null)}
+        onError={() => activeVideo && setVideoMissing(m => ({ ...m, [activeVideo.id]: true }))}
+      />
     </section>
   )
 }
@@ -1361,6 +1409,7 @@ function App() {
   const [menuCardOpen, setMenuCardOpen] = useState(false)
   const [dateOpen, setDateOpen] = useState(false)
   const [timeOpen, setTimeOpen] = useState(false)
+  const [galleryFilmOpen, setGalleryFilmOpen] = useState(false)
   const reserveBtnRef = useRef(null)
   const dateFieldRef = useRef(null)
   const timeFieldRef = useRef(null)
@@ -1662,32 +1711,73 @@ function App() {
           <h2>Behind the flames,<br/><em>at the table.</em></h2>
           <p>A visual glimpse into our kitchen craft — hand-layered dum biryanis, hot iron skillets, and shared feasts.</p>
         </div>
-        <div className="food-grid">
-          {BEHIND_THE_FLAMES_ITEMS.map((item, i) => (
-            <article
-              className={`food-card food-card-${i + 1} reveal`}
-              style={{ '--d': `${i * 80}ms` }}
-              key={item.id}
-              role="button"
-              tabIndex={0}
-              aria-label={`View ${item.title}`}
-              onClick={() => { setLightboxList(BEHIND_THE_FLAMES_ITEMS); setLightbox(i) }}
-              onKeyDown={e => e.key === 'Enter' && (setLightboxList(BEHIND_THE_FLAMES_ITEMS), setLightbox(i))}
-            >
-              {item.media_type === 'video' ? (
-                <video src={item.image_url} aria-label={item.title} muted autoPlay loop playsInline preload="metadata"/>
-              ) : (
-                <img src={item.image_url} alt={item.title} loading="lazy" onError={e => { e.currentTarget.style.opacity = 0 }}/>
-              )}
-              <div className="food-overlay"></div>
-              <div className="food-card-caption">
-                <span>{item.category || 'From our kitchen'}</span>
-                <h3>{item.title}</h3>
-              </div>
-              <span className="food-index">{String(i + 1).padStart(2, '0')}</span>
-            </article>
-          ))}
+
+        <div className="gallery-cinematic-layout reveal">
+          <button
+            type="button"
+            className="gallery-featured-video-card"
+            onClick={() => {
+              document.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause() })
+              setGalleryFilmOpen(true)
+            }}
+            aria-label="Play Vj AD featured video"
+          >
+            <img
+              src={VJ_AD_VIDEO.posterUrl}
+              alt=""
+              aria-hidden="true"
+              className="gv-thumb-blur"
+            />
+            <div className="gallery-film-scrim" aria-hidden="true" />
+            <img
+              src={VJ_AD_VIDEO.posterUrl}
+              alt="Vj AD — The Chennai Kitchenn featured film thumbnail"
+              className="gallery-film-still"
+            />
+            <span className="gallery-film-badge">{VJ_AD_VIDEO.eyebrow}</span>
+            <span className="gallery-film-play" aria-hidden="true">
+              <Play size={22} fill="currentColor" strokeWidth={1.6} style={{ marginLeft: '2px' }} />
+            </span>
+            <div className="gallery-film-caption">
+              <strong>{VJ_AD_VIDEO.label}</strong>
+              <span>Watch Film <ArrowUpRight size={14} aria-hidden="true" /></span>
+            </div>
+          </button>
+
+          <div className="gallery-staggered-grid">
+            {BEHIND_THE_FLAMES_ITEMS.map((item, i) => (
+              <article
+                className={`food-card gallery-stagger-card gallery-stagger-${i + 1} reveal`}
+                style={{ '--d': `${i * 60}ms` }}
+                key={item.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${item.title}`}
+                onClick={() => { setLightboxList(BEHIND_THE_FLAMES_ITEMS); setLightbox(i) }}
+                onKeyDown={e => e.key === 'Enter' && (setLightboxList(BEHIND_THE_FLAMES_ITEMS), setLightbox(i))}
+              >
+                {item.media_type === 'video' ? (
+                  <video src={item.image_url} aria-label={item.title} muted autoPlay loop playsInline preload="metadata"/>
+                ) : (
+                  <img src={item.image_url} alt={item.title} loading="lazy" onError={e => { e.currentTarget.style.opacity = 0 }}/>
+                )}
+                <div className="food-overlay"></div>
+                <div className="food-card-caption">
+                  <span>{item.category || 'From our kitchen'}</span>
+                  <h3>{item.title}</h3>
+                </div>
+                <span className="food-index">{String(i + 1).padStart(2, '0')}</span>
+              </article>
+            ))}
+          </div>
         </div>
+
+        <CinematicVideoModal
+          item={galleryFilmOpen ? VJ_AD_VIDEO : null}
+          eyebrow="CINEMATIC GALLERY"
+          onClose={() => setGalleryFilmOpen(false)}
+        />
+
         <div className="gallery-showcase-footer">
           <span>“EVERY DISH HAS A STORY. EVERY TABLE HAS A MEMORY.”</span>
         </div>
