@@ -882,7 +882,7 @@ function OpeningFeature() {
   )
 }
 
-function CinematicVideoModal({ item, eyebrow = 'GUEST STORIES', onClose, onError }) {
+function CinematicVideoModal({ item, eyebrow = 'CELEBRITY REVIEWS', onClose, onError }) {
   const modalVideoRef = useRef(null)
 
   const pauseAllVideos = exceptEl => {
@@ -988,7 +988,6 @@ function GuestVideoReviews() {
   return (
     <section className="guest-video-section" id="guest-videos" aria-labelledby="guest-videos-heading">
       <div className="guest-video-header reveal">
-        <span className="eyebrow"><span></span> GUEST STORIES</span>
         <h2 id="guest-videos-heading">Celebrity <em>Reviews</em></h2>
       </div>
 
@@ -1708,8 +1707,8 @@ function App() {
       <section className="gallery-showcase-section" id="gallery">
         <div className="gallery-showcase-header reveal">
           <span className="eyebrow"><span></span> VISUAL CHRONICLES</span>
-          <h2>Behind the flames,<br/><em>at the table.</em></h2>
-          <p>A visual glimpse into our kitchen craft — hand-layered dum biryanis, hot iron skillets, and shared feasts.</p>
+          <h2>From the flames,<br/><em>to your table.</em></h2>
+          <p>A glimpse of our kitchen craft and shared feasts.</p>
         </div>
 
         <div className="gallery-cinematic-layout reveal">
@@ -1777,10 +1776,6 @@ function App() {
           eyebrow="CINEMATIC GALLERY"
           onClose={() => setGalleryFilmOpen(false)}
         />
-
-        <div className="gallery-showcase-footer">
-          <span>“EVERY DISH HAS A STORY. EVERY TABLE HAS A MEMORY.”</span>
-        </div>
       </section>
   )
   const quoteSection = (
