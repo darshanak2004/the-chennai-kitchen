@@ -61,7 +61,7 @@ const GUEST_REVIEW_VIDEOS = [
     label: 'Madurai Muthu',
     videoUrl: '/madurai-muthu-review.mp4',
     posterUrl: '/madurai-muthu-poster.jpg',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ]
 const PAGES = ['home', 'about', 'menu', 'gallery', 'contact', 'admin']
